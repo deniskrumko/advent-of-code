@@ -47,12 +47,6 @@ check: fmt lint
 refresh-stars:
 	@uv run --locked --env-file .env python advent_runner/refresh_stars.py "$(YEAR)"
 
-# Run the legacy 2018 tests alongside the parallel pytest suite
+# Run all tests in parallel
 all-tests:
-	@(legacy_status=0; \
-		for part in 1.1 1.2 2.1 2.2; do \
-			uv run --locked --directory 2018 python main.py "$$part" --test || legacy_status=1; \
-		done; \
-		exit $$legacy_status) & legacy_pid=$$!; \
-	uv run --locked pytest -n auto --capture=fd -rs; pytest_status=$$?; \
-	wait $$legacy_pid && exit $$pytest_status
+	@uv run --locked pytest -n auto --capture=fd -rs

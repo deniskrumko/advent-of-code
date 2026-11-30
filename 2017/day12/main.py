@@ -5,12 +5,10 @@ class PipeVillage:
         """Custom `__init__` method."""
         self.tree = {}
         self.visited = []
-        with open(path, 'r') as f:
+        with open(path, "r") as f:
             for line in f:
-                node, links = [
-                    link.strip().replace('\n', '') for link in line.split('<->')
-                ]
-                links = [int(link) for link in links.split(',')]
+                node, links = [link.strip().replace("\n", "") for link in line.split("<->")]
+                links = [int(link) for link in links.split(",")]
 
                 self.tree[int(node)] = links
 
@@ -62,13 +60,13 @@ class PipeVillage:
         return groups_amount
 
 
-if __name__ == '__main__':
-    test_pv = PipeVillage('day12/test_input.txt')
+if __name__ == "__main__":
+    test_pv = PipeVillage("day12/test_input.txt")
 
     assert test_pv.get_group_size(0) == 6
     assert test_pv.get_groups_amount() == 2
 
-    pv = PipeVillage('day12/input.txt')
+    pv = PipeVillage("day12/input.txt")
 
     print(pv.get_group_size(0))
     print(pv.get_groups_amount())

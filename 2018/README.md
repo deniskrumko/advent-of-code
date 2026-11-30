@@ -4,20 +4,20 @@ Python-powered solutions for Advent of Code 2018
 
 ## Requirements
 
-* Python >= 3.6
+* [uv and Python 3.14.6](../README.md)
 
 ## How to use
 
-For example, to run day **one** solution, part **two**, you need to run following command:
+Run the commands below from the `2018` directory. The example runs day **one**, part **two**.
 
 ```bash
-python3 main.py 1.2
+uv run python main.py 1.2
 ```
 
 To run tests for same solution, use `-t` flag:
 
 ```bash
-python3 main.py 1.2 -t
+uv run python main.py 1.2 -t
 ```
 
 ## Project structure

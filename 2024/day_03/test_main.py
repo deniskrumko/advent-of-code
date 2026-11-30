@@ -8,20 +8,21 @@ from .main import (
 
 input_data = """
 xmul(2,4)%&mul[3,7]!@^do_not_mul(5,5)+mul(32,64]then(mul(11,8)mul(8,5))
-""".strip('\n')
+""".strip("\n")
 
 input_data_2 = """
 xmul(2,4)&mul[3,7]!^don't()_mul(5,5)+mul(32,64](mul(11,8)undo()?mul(8,5))
-""".strip('\n')
+""".strip("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
+
 
 def test_function_1():
     assert function_1(input_data) == 161

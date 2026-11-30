@@ -17,7 +17,7 @@ SMSMSASXSS
 SAXAMASAAA
 MAMMMXMMMM
 MXMXAXMASX
-""".strip('\n')
+""".strip("\n")
 
 input_data_2 = """
 .M.S......
@@ -30,16 +30,17 @@ S.S.S.S.S.
 .A.A.A.A..
 M.M.M.M.M.
 ..........
-""".strip('\n')
+""".strip("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
+
 
 def test_function_1():
     assert function_1(input_data) == 18

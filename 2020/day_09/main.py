@@ -7,17 +7,17 @@ from typing import (
 
 def parse_input_data(input_data: str) -> List[int]:
     """Convert input data string to list"""
-    return [int(value) for value in input_data.strip().split('\n')]
+    return [int(value) for value in input_data.strip().split("\n")]
 
 
 def get_incorrect_value(input_data: Union[str, list], preamble: int = 25) -> int:
     """Find first incorrect value in integers list."""
     values = parse_input_data(input_data) if isinstance(input_data, str) else input_data
     for i in range(preamble, len(values)):
-        if not any(a + b == values[i] for a, b in combinations(values[i - preamble:i], 2)):
+        if not any(a + b == values[i] for a, b in combinations(values[i - preamble : i], 2)):
             return values[i]
 
-    raise ValueError('Input data has no incorrect values!')
+    raise ValueError("Input data has no incorrect values!")
 
 
 def get_encryption_weakness(input_data: str, preamble: int = 25) -> int:
@@ -35,11 +35,11 @@ def get_encryption_weakness(input_data: str, preamble: int = 25) -> int:
             elif block_sum > incorrect_value:
                 break
 
-    raise ValueError('Input data has no encryption weakness!')
+    raise ValueError("Input data has no encryption weakness!")
 
 
-if __name__ == '__main__':
-    with open('2020/day_09/input.txt', 'r') as f:
+if __name__ == "__main__":
+    with open("2020/day_09/input.txt", "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {get_incorrect_value(input_data)}')
-        print(f'Your result (2): {get_encryption_weakness(input_data)}')
+        print(f"Your result (1): {get_incorrect_value(input_data)}")
+        print(f"Your result (2): {get_encryption_weakness(input_data)}")

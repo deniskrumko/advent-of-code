@@ -12,16 +12,17 @@ input_data = """
 65332
 33549
 35390
-""".strip('\n')
+""".strip("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
+
 
 def test_function_1():
     assert function_1(input_data) == 21

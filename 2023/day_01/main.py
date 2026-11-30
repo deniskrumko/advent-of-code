@@ -1,7 +1,7 @@
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
-DIGITS_LIST = ('one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine')
+INPUT_FILE = Path(__file__).parent / "input.txt"
+DIGITS_LIST = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
 
 
 def get_border_int(line: str, replacement: list | None = None) -> int:
@@ -13,8 +13,8 @@ def get_border_int(line: str, replacement: list | None = None) -> int:
 
 def get_first_digit(line: str, replacement: list | None = None, reversed: bool = False) -> str:
     """Get first occurence of digit in string."""
-    buffer = ''
-    for char in (line if not reversed else line[::-1]):
+    buffer = ""
+    for char in line if not reversed else line[::-1]:
         if char.isdigit():
             return char
 
@@ -24,7 +24,7 @@ def get_first_digit(line: str, replacement: list | None = None, reversed: bool =
                 if r_val in buffer:
                     return str(r_pos)
 
-    raise ValueError(f'No digit found in string: {line}')
+    raise ValueError(f"No digit found in string: {line}")
 
 
 def function_1(data: str, replacement: list | None = None) -> bool:
@@ -37,8 +37,8 @@ def function_2(data: str) -> bool:
     return function_1(data, DIGITS_LIST)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

@@ -37,18 +37,18 @@ class IntCodeComputer:
     optcodes = {
         1: operator.add,
         2: operator.mul,
-        3: 'input',
-        4: 'output',
-        5: True,   # jump-if-true
+        3: "input",
+        4: "output",
+        5: True,  # jump-if-true
         6: False,  # jump-if-false
         7: operator.lt,
         8: operator.eq,
-        9: 'position',
+        9: "position",
     }
 
     def __init__(self, intcode: str, inputs: list, break_mode: bool = False):
         """Initialize class instance."""
-        self.intcode = IntCode(intcode.strip().split(','))
+        self.intcode = IntCode(intcode.strip().split(","))
         self.inputs = inputs
         self.printed_value = None
         self.all_printed_values = []
@@ -59,13 +59,13 @@ class IntCodeComputer:
         self.relative_base = 0
 
     def __repr__(self):
-        return f'<IntCodeComputer: inputs={self.inputs} pos={self.pos}>'
+        return f"<IntCodeComputer: inputs={self.inputs} pos={self.pos}>"
 
     def run(self) -> str:
         """Mighty intcode computer."""
         while True:
             cursor = self.intcode[self.pos].zfill(5)
-            if cursor.endswith('99'):
+            if cursor.endswith("99"):
                 self.halted = True
                 break
 
@@ -103,7 +103,7 @@ class IntCodeComputer:
                 self.relative_base += value
                 self.pos += 2
             else:
-                raise ValueError(f'Invalid optcode in {cursor}')
+                raise ValueError(f"Invalid optcode in {cursor}")
 
         return self.printed_value
 
@@ -112,38 +112,38 @@ class IntCodeComputer:
         mode = self.modes[-shift]
         value = self.intcode[self.pos + shift]
 
-        if mode == '0':    # Position mode
+        if mode == "0":  # Position mode
             return int(self.intcode[int(value)])
-        elif mode == '1':  # Imeediate mode
+        elif mode == "1":  # Imeediate mode
             return int(value)
-        elif mode == '2':  # Relative mode
+        elif mode == "2":  # Relative mode
             return int(self.intcode[int(value) + self.relative_base])
         else:
-            raise ValueError(f'Invalud mode: {mode}')
+            raise ValueError(f"Invalud mode: {mode}")
 
     def write_value(self, shift: int, value: int):
         """Write value to intcode."""
         pos = int(self.intcode[self.pos + shift])
         mode = self.modes[-shift]
 
-        if mode == '0':
+        if mode == "0":
             self.intcode[pos] = str(value)
-        elif mode == '2':
+        elif mode == "2":
             self.intcode[pos + self.relative_base] = str(value)
         else:
-            raise ValueError(f'Invalud mode in `write_value`: {mode}')
+            raise ValueError(f"Invalud mode in `write_value`: {mode}")
 
 
-if __name__ == '__main__':
-    input_file = '2019/day9/input.txt'
-    print(f'Input file: {input_file}')
+if __name__ == "__main__":
+    input_file = "2019/day9/input.txt"
+    print(f"Input file: {input_file}")
 
-    with open(input_file, 'r') as f:
+    with open(input_file, "r") as f:
         intcode = f.readline()
         computer = IntCodeComputer(intcode, inputs=[1])
         computer.run()
-        print(f'Boost code: {computer.all_printed_values}')  # 3241900951
+        print(f"Boost code: {computer.all_printed_values}")  # 3241900951
 
         computer = IntCodeComputer(intcode, inputs=[2])
         computer.run()
-        print(f'Coordinates: {computer.all_printed_values}')  # 83089
+        print(f"Coordinates: {computer.all_printed_values}")  # 83089

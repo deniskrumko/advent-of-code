@@ -1,7 +1,7 @@
 from collections import Counter
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
+INPUT_FILE = Path(__file__).parent / "input.txt"
 
 
 # def parse_data(data: str):
@@ -20,6 +20,7 @@ def parse_data(data: str, values_in_line: int = 2):
 
     Looks scary... But totally lazy.
     """
+
     def make_gen(pos: int):
         return (int(line.split()[pos]) for line in data.splitlines())
 
@@ -28,10 +29,7 @@ def parse_data(data: str, values_in_line: int = 2):
 
 def function_1(data: str) -> bool:
     """Get result for puzzle (part 1)."""
-    return sum(
-        abs(pair[0] - pair[1])
-        for pair in zip(*(sorted(lst) for lst in parse_data(data)))
-    )
+    return sum(abs(pair[0] - pair[1]) for pair in zip(*(sorted(lst) for lst in parse_data(data))))
 
 
 def function_2(data: str) -> bool:
@@ -41,8 +39,8 @@ def function_2(data: str) -> bool:
     return sum(a * count_b.get(a, 0) for a in list_a)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

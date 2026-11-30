@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pandas as pd
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
-ROCK, GROUND, WALL = 'O', '.', '#'
+INPUT_FILE = Path(__file__).parent / "input.txt"
+ROCK, GROUND, WALL = "O", ".", "#"
 
 
 @dataclass
@@ -14,12 +14,12 @@ class Puzzle:
     def __init__(self, data: str):
         self.df = pd.DataFrame([[ch for ch in line] for line in data.splitlines()])
 
-    def tilt_north(self) -> 'Puzzle':
+    def tilt_north(self) -> "Puzzle":
         """Tilt map to north edge."""
         self.df = self._tilt(self.df.copy())
         return self
 
-    def cycle_tilt(self, cycles: int) -> 'Puzzle':
+    def cycle_tilt(self, cycles: int) -> "Puzzle":
         """Tilt map to all edges N times."""
         self.df = self._cycle_tilt(cycles, self.df)
         return self
@@ -66,12 +66,12 @@ class Puzzle:
     def _tilt(self, df) -> pd.DataFrame:
         """Tilt dataframe to north edge to move rocks."""
         for i in df:
-            new_v_line = ''
-            for group in ''.join(df[i]).split(WALL):
+            new_v_line = ""
+            for group in "".join(df[i]).split(WALL):
                 rocks = group.count(ROCK)
-                new_v_line += (ROCK * rocks + GROUND * (len(group) - rocks) + WALL)
+                new_v_line += ROCK * rocks + GROUND * (len(group) - rocks) + WALL
 
-            df[i] = pd.Series([x for x in new_v_line[:len(df)]])
+            df[i] = pd.Series([x for x in new_v_line[: len(df)]])
 
         return df
 
@@ -86,8 +86,8 @@ def function_2(data: str) -> bool:
     return Puzzle(data).cycle_tilt(1000000000).load
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

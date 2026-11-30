@@ -12,12 +12,12 @@ def get_char_generator(size: int) -> Iterator[str]:
     For example, output will be like 'aa', 'ab' and so on.
     """
     for c in permutations(ascii_lowercase, size):
-        yield ''.join(c)
+        yield "".join(c)
 
 
 CHAR_SIZE = 2  # it's enough for puzzle input
 CHAR_GENERATOR = get_char_generator(size=CHAR_SIZE)
-BORDER = 'X' * CHAR_SIZE
+BORDER = "X" * CHAR_SIZE
 
 
 def get_adjacent_points(data: list, i: int, j: int) -> Iterator[tuple[int]]:
@@ -105,8 +105,8 @@ def find_basins(data: list) -> int:
     return math.prod(basins[x] for x in sorted_basins[:3])
 
 
-if __name__ == '__main__':
-    with open('2021/day_09/input.txt', 'r') as f:
+if __name__ == "__main__":
+    with open("2021/day_09/input.txt", "r") as f:
         input_data = [[j for j in i.strip()] for i in f.readlines()]
-        print(f'Your result (1): {get_sum_of_lowest_points(input_data)}')
-        print(f'Your result (2): {find_basins(input_data)}')
+        print(f"Your result (1): {get_sum_of_lowest_points(input_data)}")
+        print(f"Your result (2): {find_basins(input_data)}")

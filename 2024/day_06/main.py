@@ -2,10 +2,10 @@ from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
-EMPTY, CRATE, CUSTOM_CRATE, OOB = '.', '#', '@', '*'
+INPUT_FILE = Path(__file__).parent / "input.txt"
+EMPTY, CRATE, CUSTOM_CRATE, OOB = ".", "#", "@", "*"
 
-DOWN, RIGHT, UP, LEFT = 'v', '>', '^', '<'
+DOWN, RIGHT, UP, LEFT = "v", ">", "^", "<"
 ROTATIONS = [UP, RIGHT, DOWN, LEFT, UP]
 
 
@@ -14,7 +14,7 @@ class Point:
     x: int
     y: int
 
-    def __add__(self, other: 'Point') -> 'Point':
+    def __add__(self, other: "Point") -> "Point":
         return Point(self.x + other.x, self.y + other.y)
 
     def __hash__(self) -> int:
@@ -38,9 +38,9 @@ class Guard:
     on_same_path: int = 0
 
     @classmethod
-    def guard_or_not(cls, pos: Point, val: str) -> 'Guard | None':
+    def guard_or_not(cls, pos: Point, val: str) -> "Guard | None":
         """Initialize guard instance if value is correct."""
-        if (direct := DIRECTIONS.get(val)):
+        if direct := DIRECTIONS.get(val):
             return cls(pos=pos, direct=direct, walked={pos})
 
     @property
@@ -95,13 +95,13 @@ class Puzzle:
     def find_guard(self) -> Guard:
         """Find guard on map."""
         for p in self.points:
-            if (guard := Guard.guard_or_not(p, self.val(p))):
+            if guard := Guard.guard_or_not(p, self.val(p)):
                 self.data[p.x][p.y] = EMPTY
                 return guard
 
-        raise ValueError('guard not found')
+        raise ValueError("guard not found")
 
-    def with_crate(self, pos: Point) -> 'Puzzle':
+    def with_crate(self, pos: Point) -> "Puzzle":
         self.data[pos.x][pos.y] = CUSTOM_CRATE
         return self
 
@@ -114,9 +114,9 @@ class Puzzle:
                 if guard.pos == p:
                     val = DIRECTIONS_INVERT[guard.direct]
                 elif p in guard.walked:
-                    val = 'X'
+                    val = "X"
 
-                print(val, end='')
+                print(val, end="")
             print()
 
     # Helpers
@@ -150,7 +150,7 @@ def function_1(data: str) -> bool:
     guard = puzzle.find_guard()
 
     if puzzle.walk_guard(guard) == 1:
-        raise ValueError('guard stuck in loop')
+        raise ValueError("guard stuck in loop")
 
     return len(guard.walked)
 
@@ -181,8 +181,8 @@ def function_2(data: str) -> bool:
     return len(stuck_pos)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

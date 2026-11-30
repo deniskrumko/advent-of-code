@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
+INPUT_FILE = Path(__file__).parent / "input.txt"
 
 
 @dataclass
@@ -13,9 +13,9 @@ class Rule:
     right: int
 
     @classmethod
-    def parse(cls, line: str) -> 'Rule':
+    def parse(cls, line: str) -> "Rule":
         """Parse rule from string."""
-        left, right = line.split('|')
+        left, right = line.split("|")
         return cls(left=int(left), right=int(right))
 
     def contains(self, value: int) -> bool:
@@ -30,13 +30,13 @@ class Page:
     values: list[int]
 
     @classmethod
-    def parse(cls, line: str) -> 'Page':
+    def parse(cls, line: str) -> "Page":
         """Parse page from string."""
-        page = cls(values=list(map(int, line.split(','))))
+        page = cls(values=list(map(int, line.split(","))))
 
         # No duplicates allowed because it will brake index() calls
         if len(page.values) != len(set(page.values)):
-            raise ValueError('page contains duplicates')
+            raise ValueError("page contains duplicates")
 
         return page
 
@@ -44,7 +44,7 @@ class Page:
     def middle_value(self):
         """Get middle value of page."""
         if len(self.values) % 2 != 1:
-            raise ValueError('page values must be odd')
+            raise ValueError("page values must be odd")
 
         return self.values[len(self.values) // 2]
 
@@ -76,7 +76,7 @@ class Page:
                         return self.sort_values(rules)
 
         if not self.is_valid(rules):
-            raise ValueError('sorting does not work')
+            raise ValueError("sorting does not work")
 
 
 @dataclass
@@ -87,9 +87,9 @@ class Puzzle:
     pages: list[Page]
 
     @classmethod
-    def parse(cls, data: str) -> 'Puzzle':
+    def parse(cls, data: str) -> "Puzzle":
         """Parse puzzle from string."""
-        rules, pages = data.split('\n\n')
+        rules, pages = data.split("\n\n")
         return cls(
             rules=[Rule.parse(line) for line in rules.split()],
             pages=[Page.parse(line) for line in pages.splitlines()],
@@ -122,8 +122,8 @@ def function_2(data: str) -> bool:
     return sum(p.middle_value for p in fixed_pages)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

@@ -1,11 +1,11 @@
 class HexMap:
     """Docstring"""
 
-    sides = ['n', 'ne', 'se', 's', 'sw', 'nw']
+    sides = ["n", "ne", "se", "s", "sw", "nw"]
 
     def __init__(self, path):
         """Custom `__init__` method."""
-        self.path = path.split(',')
+        self.path = path.split(",")
 
     def get_opposite(self, step):
         current_index = self.sides.index(step)
@@ -31,7 +31,6 @@ class HexMap:
         while True:
             saved = []
             for step in self.path:
-
                 if len(saved) > self.max_distance:
                     self.max_distance = len(saved)
 
@@ -63,19 +62,19 @@ class HexMap:
             self.path = saved
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     tests = {
-        'ne,ne,ne': 3,
-        'ne,ne,sw,sw': 0,
-        'ne,ne,s,s': 2,
-        'se,sw,se,sw,sw': 3,
+        "ne,ne,ne": 3,
+        "ne,ne,sw,sw": 0,
+        "ne,ne,s,s": 2,
+        "se,sw,se,sw,sw": 3,
     }
 
     for test, result in tests.items():
         assert HexMap(test).count_steps() == result, test
 
-    with open('day11/input.txt', 'r') as f:
-        puzzle = f.readline().replace('\n', '')
+    with open("day11/input.txt", "r") as f:
+        puzzle = f.readline().replace("\n", "")
 
     hex_map = HexMap(puzzle)
 

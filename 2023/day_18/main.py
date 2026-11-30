@@ -2,7 +2,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
+INPUT_FILE = Path(__file__).parent / "input.txt"
 
 
 @dataclass
@@ -10,30 +10,30 @@ class Point:
     x: int
     y: int
 
-    def __add__(self, other: 'Point') -> 'Point':
+    def __add__(self, other: "Point") -> "Point":
         return Point(self.x + other.x, self.y + other.y)
 
-    def __mul__(self, value: int) -> 'Point':
+    def __mul__(self, value: int) -> "Point":
         return Point(self.x * value, self.y * value)
 
     def __hash__(self):
         return hash((self.x, self.y))
 
 
-DIRECTION_NAMES = {'U': Point(-1, 0), 'R': Point(0, 1), 'D': Point(1, 0), 'L': Point(0, -1)}
+DIRECTION_NAMES = {"U": Point(-1, 0), "R": Point(0, 1), "D": Point(1, 0), "L": Point(0, -1)}
 DIRECTION_NAMES_REV = {v: k for k, v in DIRECTION_NAMES.items()}
 PIPES = {
-    'R': '-',
-    'D': '|',
-    'U': '|',
-    'L': '-',
+    "R": "-",
+    "D": "|",
+    "U": "|",
+    "L": "-",
 }
 
 MMM = {
-    'L': {'U': 'L', 'D': 'F'},
-    'R': {'U': 'J', 'D': '7'},
-    'U': {'L': '7', 'R': 'F'},
-    'D': {'L': 'J', 'R': 'L'},
+    "L": {"U": "L", "D": "F"},
+    "R": {"U": "J", "D": "7"},
+    "U": {"L": "7", "R": "F"},
+    "D": {"L": "J", "R": "L"},
 }
 
 
@@ -59,17 +59,17 @@ def dig(commands: list, new_way=False):
         if new_way:
             a, b = color[2:7], color[7:8]
             direction_name = {
-                '0': 'R',
-                '1': 'D',
-                '2': 'L',
-                '3': 'U',
+                "0": "R",
+                "1": "D",
+                "2": "L",
+                "3": "U",
             }[b]
             steps = int(a, 16)
 
         if not first_dir:
             first_dir = direction_name
 
-        corner = ''
+        corner = ""
         if prev_dir:
             corner = MMM[prev_dir][direction_name]
 
@@ -87,11 +87,11 @@ def dig(commands: list, new_way=False):
 
         result[p] = value
 
-        p += (direction * steps)
+        p += direction * steps
         prev_dir = direction_name
 
     if p != start:
-        raise ValueError('We did not close the loop')
+        raise ValueError("We did not close the loop")
     else:
         corner = MMM[direction_name][first_dir]
         result[start].corner = corner
@@ -119,47 +119,47 @@ class Range:
     range_point: range
 
     def point_inside(self, point: Point) -> bool:
-        if self.range_type == 'x':
+        if self.range_type == "x":
             return point.x in self.range_point and point.y == self.fixed_point
-        if self.range_type == 'y':
+        if self.range_type == "y":
             return point.y in self.range_point and point.x == self.fixed_point
-        raise ValueError('/')
+        raise ValueError("/")
 
 
 def get_range(val):
     newpoint = val.point + DIRECTION_NAMES[val.direction] * val.steps
 
     match val.direction:
-        case 'L':
+        case "L":
             return Range(
-                pipe='-',
-                range_type='y',
+                pipe="-",
+                range_type="y",
                 fixed_point=val.point.x,
                 range_point=range(newpoint.y, val.point.y),
             )
-        case 'R':
+        case "R":
             return Range(
-                pipe='-',
-                range_type='y',
+                pipe="-",
+                range_type="y",
                 fixed_point=val.point.x,
                 range_point=range(val.point.y, newpoint.y),
             )
-        case 'U':
+        case "U":
             return Range(
-                pipe='|',
-                range_type='x',
+                pipe="|",
+                range_type="x",
                 fixed_point=val.point.y,
                 range_point=range(newpoint.x, val.point.x),
             )
-        case 'D':
+        case "D":
             return Range(
-                pipe='|',
-                range_type='x',
+                pipe="|",
+                range_type="x",
                 fixed_point=val.point.y,
                 range_point=range(val.point.x, newpoint.x),
             )
         case _:
-            raise ValueError('..')
+            raise ValueError("..")
 
 
 def reuse(m: dict):
@@ -173,9 +173,9 @@ def reuse(m: dict):
     fixed_y_ranges = defaultdict(list)
 
     for ran in ranges:
-        if ran.range_type == 'y':  # fixed x
+        if ran.range_type == "y":  # fixed x
             fixed_x_ranges[ran.fixed_point].append(ran)
-        if ran.range_type == 'x':  # fixed y
+        if ran.range_type == "x":  # fixed y
             fixed_y_ranges[ran.fixed_point].append(ran)
 
     def detect_value(p: Point):
@@ -190,7 +190,7 @@ def reuse(m: dict):
                 if yran.point_inside(p):
                     return yran.pipe
 
-        return '.'
+        return "."
 
     total = 0
     for x in range(min_x, max_x + 1):
@@ -203,26 +203,26 @@ def reuse(m: dict):
             value = detect_value(p)
             # print(value, end='')
 
-            if value == '.':
+            if value == ".":
                 total += status
                 continue
             else:
                 total += 1
 
             match value:
-                case '|':  # hit wall -> switch status
+                case "|":  # hit wall -> switch status
                     status = switch_status(status)
-                case '-':  # walking on pipe
+                case "-":  # walking on pipe
                     continue
-                case 'L' | 'F':  # hit flat corner -> start walking on pipe
+                case "L" | "F":  # hit flat corner -> start walking on pipe
                     edge_start = value
-                case '7' | 'J':  # hit shart corner -> get off the pipe -> optionally switch status
-                    if edge_start == 'L' and value == '7':
+                case "7" | "J":  # hit shart corner -> get off the pipe -> optionally switch status
+                    if edge_start == "L" and value == "7":
                         status = switch_status(status)
-                    if edge_start == 'F' and value == 'J':
+                    if edge_start == "F" and value == "J":
                         status = switch_status(status)
                 case _:
-                    raise ValueError(f'undefined value: {value}')
+                    raise ValueError(f"undefined value: {value}")
 
     return total
 
@@ -241,7 +241,7 @@ def count_area(m: set) -> int:
         for y in range(min_y - 1, max_y + 1):
             p = Point(x, y)
             if p in m:
-                print('#', end='')
+                print("#", end="")
                 on_edge = True
                 total += 1
             else:
@@ -250,12 +250,12 @@ def count_area(m: set) -> int:
                     status = (status + 1) % 2
 
                 if status == 0:
-                    print('.', end='')
+                    print(".", end="")
                 else:
-                    print('@', end='')
+                    print("@", end="")
 
                 total += status
-        print('')
+        print("")
     return total
 
 
@@ -271,8 +271,8 @@ def function_2(data: str) -> bool:
     return reuse(m)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

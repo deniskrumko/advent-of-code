@@ -5,7 +5,7 @@ from .main import (
     bingo_last_winner,
 )
 
-input_data = '''
+input_data = """
 7,4,9,5,11,17,23,2,0,14,21,24,10,16,13,6,15,25,12,22,18,20,8,19,3,26,1
 
 22 13 17 11  0
@@ -25,22 +25,22 @@ input_data = '''
 18  8 23 26 20
 22 11 13  6  5
  2  0 12  3  7
-'''
+"""
 
 
 @pytest.fixture
 def file_input_data():
-    with open('2021/day_04/input.txt', 'r') as f:
+    with open("2021/day_04/input.txt", "r") as f:
         return [line.strip() for line in f.readlines()]
 
 
 def test_bingo_first_winner():
-    data = input_data.strip().split('\n')
+    data = input_data.strip().split("\n")
     assert bingo_first_winner(data) == 4512
 
 
 def test_bingo_last_winner():
-    data = input_data.strip().split('\n')
+    data = input_data.strip().split("\n")
     assert bingo_last_winner(data) == 1924
 
 

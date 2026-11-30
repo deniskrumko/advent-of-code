@@ -18,11 +18,8 @@ class SpaceImageFormatDecoder:
         layer_chunk = self.width * self.height
 
         for j in range(len(self.data) // layer_chunk):
-            chunk = self.data[layer_chunk * j: layer_chunk * (j + 1)]
-            layer = [
-                chunk[self.width * i: self.width * (i + 1)]
-                for i in range(self.height)
-            ]
+            chunk = self.data[layer_chunk * j : layer_chunk * (j + 1)]
+            layer = [chunk[self.width * i : self.width * (i + 1)] for i in range(self.height)]
             result.append(layer)
 
         return result
@@ -34,7 +31,7 @@ class SpaceImageFormatDecoder:
 
     def count_digits(self, digit: int, layer: list) -> int:
         """Count specified digits on layer."""
-        layer_as_str = ''.join(layer)
+        layer_as_str = "".join(layer)
         counter = Counter(layer_as_str)
         return counter.get(str(digit), 0)
 
@@ -43,10 +40,10 @@ class SpaceImageFormatDecoder:
         image = []
 
         for i in range(self.height):
-            chunk = ''
+            chunk = ""
             for j in range(self.width):
                 pixels = [layer[i][j] for layer in self.layers]
-                pixel = ([p for p in pixels if p != '2'] or ['2'])[0]
+                pixel = ([p for p in pixels if p != "2"] or ["2"])[0]
                 chunk += pixel
             image.append(chunk)
 
@@ -59,22 +56,22 @@ class SpaceImageFormatDecoder:
         """Print image to stdout."""
         for chunk in image:
             for pixel in chunk:
-                char = ' '
-                if pixel == '1':
-                    char = '█'
-                elif pixel == '0':
-                    char = '·'
-                print(char, end='')
-            print('')
+                char = " "
+                if pixel == "1":
+                    char = "█"
+                elif pixel == "0":
+                    char = "·"
+                print(char, end="")
+            print("")
 
 
-if __name__ == '__main__':
-    input_file = '2019/day8/input.txt'
-    print(f'Input file: {input_file}')
+if __name__ == "__main__":
+    input_file = "2019/day8/input.txt"
+    print(f"Input file: {input_file}")
 
-    with open(input_file, 'r') as f:
+    with open(input_file, "r") as f:
         data = f.readlines()[0].strip()
         decoder = SpaceImageFormatDecoder(data, width=25, height=6)
-        print(f'Checksum: {decoder.get_checksum()}')  # 1340
-        print('Rendered image:\n')
+        print(f"Checksum: {decoder.get_checksum()}")  # 1340
+        print("Rendered image:\n")
         decoder.render_image(print_image=True)  # LEJKC

@@ -2,8 +2,8 @@ from pathlib import Path
 
 import numpy as np
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
-DIRECTIONS = {'R': (0, 1), 'L': (0, -1), 'U': (1, 0), 'D': (-1, 0)}
+INPUT_FILE = Path(__file__).parent / "input.txt"
+DIRECTIONS = {"R": (0, 1), "L": (0, -1), "U": (1, 0), "D": (-1, 0)}
 
 
 def move_knot(head_pos: np.ndarray, tail_pos: np.ndarray) -> np.ndarray:
@@ -48,7 +48,7 @@ def simulate_rope_bridge(data: str, knots: int) -> int:
     tail_moves = set()
 
     for command in data.splitlines():
-        direction, moves = command.split(' ')
+        direction, moves = command.split(" ")
         step = DIRECTIONS[direction]
 
         for _ in range(int(moves)):
@@ -66,8 +66,8 @@ def simulate_rope_bridge(data: str, knots: int) -> int:
     return len(tail_moves)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {simulate_rope_bridge(input_data, knots=2)}')
-        print(f'Your result (2): {simulate_rope_bridge(input_data, knots=10)}')
+        print(f"Your result (1): {simulate_rope_bridge(input_data, knots=2)}")
+        print(f"Your result (2): {simulate_rope_bridge(input_data, knots=10)}")

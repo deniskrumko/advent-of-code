@@ -1,4 +1,3 @@
-
 def checksum_1(puzzle):
     """First checksum function."""
     result_sum = 0
@@ -32,12 +31,12 @@ def checksum_2(puzzle):
 
 
 def main():
-    with open('day2/input.txt', 'r') as f:
+    with open("day2/input.txt", "r") as f:
         puzzle = f.readlines()
 
-    print('Checksum 1: {0}'.format(checksum_1(puzzle)))
-    print('Checksum 2: {0}'.format(checksum_2(puzzle)))
+    print("Checksum 1: {0}".format(checksum_1(puzzle)))
+    print("Checksum 2: {0}".format(checksum_2(puzzle)))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

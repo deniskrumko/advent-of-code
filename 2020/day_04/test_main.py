@@ -66,16 +66,19 @@ def test_required_fields_validator():
     assert required_fields_validator(passports[3]) is False
 
 
-@pytest.mark.parametrize('passports_data, expected', (
-    (invalid_passports, 0),
-    (valid_passports, 4),
-))
+@pytest.mark.parametrize(
+    "passports_data, expected",
+    (
+        (invalid_passports, 0),
+        (valid_passports, 4),
+    ),
+)
 def test_all_validators(passports_data, expected):
     assert count_valid_passports(passports_data, check_fields=True) == expected
 
 
 def test_2020_day_04_input():
-    with open('2020/day_04/input.txt', 'r') as f:
+    with open("2020/day_04/input.txt", "r") as f:
         input_data = f.read()
         assert count_valid_passports(input_data) == 256
         assert count_valid_passports(input_data, check_fields=True) == 198

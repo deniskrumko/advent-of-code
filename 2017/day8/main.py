@@ -3,20 +3,20 @@ import operator
 
 def operators_map(comp):
     op_map = {
-        '>': operator.gt,
-        '>=': operator.ge,
-        '<': operator.lt,
-        '<=': operator.le,
-        '==': operator.eq,
-        '!=': operator.ne,
-        'inc': operator.add,
-        'dec': operator.sub,
+        ">": operator.gt,
+        ">=": operator.ge,
+        "<": operator.lt,
+        "<=": operator.le,
+        "==": operator.eq,
+        "!=": operator.ne,
+        "inc": operator.add,
+        "dec": operator.sub,
     }
     return op_map[comp]
 
 
 def main():
-    with open('day8/input.txt', 'r') as f:
+    with open("day8/input.txt", "r") as f:
         puzzle = f.readlines()
 
     registers = {}
@@ -31,7 +31,8 @@ def main():
 
         if operators_map(compare)(registers[reg2], int(value2)):
             registers[reg1] = operators_map(action)(
-                registers[reg1], int(value1),
+                registers[reg1],
+                int(value1),
             )
 
         highest_value = max(list(registers.values()))
@@ -43,5 +44,5 @@ def main():
     print(max_highest_value)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

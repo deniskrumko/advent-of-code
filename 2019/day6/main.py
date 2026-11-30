@@ -1,5 +1,4 @@
 class OrbitMap:
-
     def __init__(self, orbit_map: list):
         """Initialize class instance."""
         self.orbit_map: list = orbit_map
@@ -9,7 +8,7 @@ class OrbitMap:
     def build_orbit_system(self):
         """Build orbit system as dict of parent-child relations."""
         for value in self.orbit_map:
-            parent, child = value.strip().split(')')
+            parent, child = value.strip().split(")")
             self.orbit_system.setdefault(parent, None)
             self.orbit_system[child] = parent
 
@@ -37,16 +36,16 @@ class OrbitMap:
 
     def get_orbital_transfers(self) -> int:
         """Get orbital transfers between you and Santa 🎅."""
-        you_parents = self.get_all_parents(child='YOU')
-        san_parents = self.get_all_parents(child='SAN')
+        you_parents = self.get_all_parents(child="YOU")
+        san_parents = self.get_all_parents(child="SAN")
         return len(set(you_parents) ^ set(san_parents))
 
 
-if __name__ == '__main__':
-    input_file = '2019/day6/input.txt'
-    print(f'Input file: {input_file}')
+if __name__ == "__main__":
+    input_file = "2019/day6/input.txt"
+    print(f"Input file: {input_file}")
 
-    with open(input_file, 'r') as f:
+    with open(input_file, "r") as f:
         orbit = OrbitMap(orbit_map=f.readlines())
-        print(f'Checksum: {orbit.get_checksum()}')  # 387356
-        print(f'Orbital transfers: {orbit.get_orbital_transfers()}')  # 532
+        print(f"Checksum: {orbit.get_checksum()}")  # 387356
+        print(f"Orbital transfers: {orbit.get_orbital_transfers()}")  # 532

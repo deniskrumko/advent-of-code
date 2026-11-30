@@ -8,9 +8,9 @@ def build_map(data: list, use_diagonals: bool) -> defaultdict:
     """Build map using input data."""
     vents_map = defaultdict(int)
     for line in data:
-        start, end = line.split(' -> ')
-        start_x, start_y = [int(i) for i in start.split(',')]
-        end_x, end_y = [int(i) for i in end.split(',')]
+        start, end = line.split(" -> ")
+        start_x, start_y = [int(i) for i in start.split(",")]
+        end_x, end_y = [int(i) for i in end.split(",")]
 
         is_straight = bool(start_x == end_x or start_y == end_y)
         if not use_diagonals and not is_straight:
@@ -38,8 +38,8 @@ def find_intersections_on_map(data: list, use_diagonals: bool = False) -> int:
     return sum(value for key, value in Counter(vents_map.values()).items() if key != 1)
 
 
-if __name__ == '__main__':
-    with open('2021/day_05/input.txt', 'r') as f:
+if __name__ == "__main__":
+    with open("2021/day_05/input.txt", "r") as f:
         input_data = [i.strip() for i in f.readlines()]
-        print(f'Your result (1): {find_intersections_on_map(input_data, False)}')
-        print(f'Your result (2): {find_intersections_on_map(input_data, True)}')
+        print(f"Your result (1): {find_intersections_on_map(input_data, False)}")
+        print(f"Your result (2): {find_intersections_on_map(input_data, True)}")

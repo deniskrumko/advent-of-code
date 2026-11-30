@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
+INPUT_FILE = Path(__file__).parent / "input.txt"
 
 
 @dataclass
@@ -10,7 +10,7 @@ class Point:
     x: int
     y: int
 
-    def __add__(self, other: 'Point') -> 'Point':
+    def __add__(self, other: "Point") -> "Point":
         return Point(self.x + other.x, self.y + other.y)
 
 
@@ -23,31 +23,28 @@ class Puzzle:
 
     # Word search
 
-    def count_words(self, word: str = 'XMAS') -> int:
+    def count_words(self, word: str = "XMAS") -> int:
         """Count all words in puzzle."""
         return sum(self.find_word(word, p) for p in self.points)
 
     def find_word(self, word: str, start: Point) -> int:
         """Find the word in all directions from starting point and count them."""
-        return sum(
-            word == self.collect_word(start, d, size=len(word))
-            for d in self.directions
-        )
+        return sum(word == self.collect_word(start, d, size=len(word)) for d in self.directions)
 
     def collect_word(self, cur: Point, direction: Point, size: int) -> str:
         """Collect all chars of word in specified direction on puzzle."""
         if size == 0:
-            return ''
+            return ""
 
         val = self.val(cur)
         if not val:
-            return ''
+            return ""
 
         return val + self.collect_word(cur + direction, direction, size - 1)
 
     # Cross search
 
-    def count_crosses(self, word: str = 'MAS') -> int:
+    def count_crosses(self, word: str = "MAS") -> int:
         """Count all crosses in puzzle."""
         return sum(self.has_cross(word, p) for p in self.points)
 
@@ -99,7 +96,7 @@ class Puzzle:
     def val(self, point: Point) -> str:
         """Get string value of point on puzzle."""
         if not (0 <= point.x < self.total_lines) or not (0 <= point.y < self.total_char_in_line):
-            return ''
+            return ""
 
         return self.data[point.x][point.y]
 
@@ -114,8 +111,8 @@ def function_2(data: str) -> bool:
     return Puzzle(data).count_crosses()
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

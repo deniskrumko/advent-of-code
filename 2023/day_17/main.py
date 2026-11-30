@@ -2,8 +2,8 @@ from collections import deque
 from dataclasses import dataclass
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
-DIRECTION_NAMES = {'UP': (-1, 0), 'RIGHT': (0, 1), 'DOWN': (1, 0), 'LEFT': (0, -1)}
+INPUT_FILE = Path(__file__).parent / "input.txt"
+DIRECTION_NAMES = {"UP": (-1, 0), "RIGHT": (0, 1), "DOWN": (1, 0), "LEFT": (0, -1)}
 DIRECTION_NAMES_REV = {v: k for k, v in DIRECTION_NAMES.items()}
 
 
@@ -12,7 +12,7 @@ class Point:
     x: int
     y: int
 
-    def __add__(self, other: 'Direction') -> 'Point':
+    def __add__(self, other: "Direction") -> "Point":
         return Point(self.x + other.x, self.y + other.y)
 
     def __hash__(self):
@@ -20,14 +20,13 @@ class Point:
 
 
 class Direction(Point):
-
     @classmethod
     def from_difference(cls, prev_point, next_point):
         """DOCS"""
         return cls(next_point.x - prev_point.x, next_point.y - prev_point.y)
 
     @property
-    def opposite(self) -> 'Direction':
+    def opposite(self) -> "Direction":
         return Direction(x=self.x * -1, y=self.y * -1)
 
     def __repr__(self) -> str:
@@ -44,7 +43,7 @@ class Walker:
     heat: int = 0
 
     @classmethod
-    def generate_new_walker(cls, w: 'Walker', new_point: Point, accumulated_heat: int):
+    def generate_new_walker(cls, w: "Walker", new_point: Point, accumulated_heat: int):
         return cls(point=new_point, trail=w.trail + [w.point], heat=accumulated_heat)
 
     def already_walked(self, p: Point) -> bool:
@@ -71,11 +70,10 @@ class Walker:
         return [Direction.from_difference(path[i], path[i + 1]) for i in range(n)]
 
     def __repr__(self) -> str:
-        return f'<Walker ({self.heat}): {"".join(repr(s)[0] for s in self.steps)}>'
+        return f"<Walker ({self.heat}): {''.join(repr(s)[0] for s in self.steps)}>"
 
 
 class Maze:
-
     def __init__(self, data: str):
         self._data = [[int(ch) for ch in line] for line in data.splitlines()]
         self._heat_history: dict[Point, int] = {}
@@ -173,7 +171,7 @@ class Maze:
 
     def is_straight_line(self, directions: list[Direction]) -> bool:
         if len(directions) < 2:
-            raise ValueError('Not enough data')
+            raise ValueError("Not enough data")
 
         return len(set(directions)) == 1
 
@@ -193,8 +191,8 @@ def function_2(data: str) -> bool:
     return True
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

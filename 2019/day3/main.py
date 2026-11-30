@@ -2,10 +2,10 @@ class WireConnector:
     """Wire connector class."""
 
     directions = {
-        'U': (0, 1),
-        'D': (0, -1),
-        'L': (-1, 0),
-        'R': (1, 0),
+        "U": (0, 1),
+        "D": (0, -1),
+        "L": (-1, 0),
+        "R": (1, 0),
     }
 
     def __init__(self, *routes: str):
@@ -16,9 +16,9 @@ class WireConnector:
         self.build_routes()
 
     @classmethod
-    def from_file(cls, input_file: str) -> 'WireConnector':
+    def from_file(cls, input_file: str) -> "WireConnector":
         """Build ``WireConnector`` from file."""
-        with open(input_file, 'r') as f:
+        with open(input_file, "r") as f:
             return cls(*f.readlines())
 
     def get_closest_intersection(self) -> int:
@@ -55,7 +55,7 @@ class WireConnector:
         """Walk specified route."""
         cur = (0, 0)
 
-        for step in route.split(','):
+        for step in route.split(","):
             direction, distance = step[0], int(step[1:])
             move = self.directions[direction]
             for _ in range(distance):
@@ -63,13 +63,13 @@ class WireConnector:
                 yield cur
 
 
-if __name__ == '__main__':
-    input_file = '2019/day3/input.txt'
-    print(f'Input file: {input_file}')
+if __name__ == "__main__":
+    input_file = "2019/day3/input.txt"
+    print(f"Input file: {input_file}")
 
     runner = WireConnector.from_file(input_file)
     distance = runner.get_closest_intersection()
-    print(f'Closest intersection distance: {distance}')
+    print(f"Closest intersection distance: {distance}")
 
     steps = runner.get_minimal_steps_to_intersection()
-    print(f'Min steps tp intersection: {steps}')
+    print(f"Min steps tp intersection: {steps}")

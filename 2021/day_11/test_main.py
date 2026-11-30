@@ -7,7 +7,7 @@ from .main import (
 )
 
 steps = [
-    '''
+    """
     5483143223
     2745854711
     5264556173
@@ -18,8 +18,8 @@ steps = [
     6882881134
     4846848554
     5283751526
-    ''',
-    '''
+    """,
+    """
     6594254334
     3856965822
     6375667284
@@ -30,8 +30,8 @@ steps = [
     7993992245
     5957959665
     6394862637
-    ''',
-    '''
+    """,
+    """
     8807476555
     5089087054
     8597889608
@@ -42,8 +42,8 @@ steps = [
     0000007456
     9000000876
     8700006848
-    ''',
-    '''
+    """,
+    """
     0050900866
     8500800575
     9900000039
@@ -54,8 +54,8 @@ steps = [
     2211130000
     0421125000
     0021119000
-    ''',
-    '''
+    """,
+    """
     2263031977
     0923031697
     0032221150
@@ -66,8 +66,8 @@ steps = [
     5532241122
     1532247211
     1132230211
-    ''',
-    '''
+    """,
+    """
     4484144000
     2044144000
     2253333493
@@ -78,21 +78,21 @@ steps = [
     6643352233
     2643358322
     2243341322
-    ''',
+    """,
 ]
 
 
 @pytest.fixture
 def input_data():
     return [
-        [[int(char) for char in line.strip()] for line in step.strip().split('\n')]
+        [[int(char) for char in line.strip()] for line in step.strip().split("\n")]
         for step in steps
     ]
 
 
 @pytest.fixture
 def file_input_data():
-    with open('2021/day_11/input.txt', 'r') as f:
+    with open("2021/day_11/input.txt", "r") as f:
         return [[int(char) for char in line.strip()] for line in f.readlines()]
 
 
@@ -108,10 +108,13 @@ def test_simulate_step(input_data):
         current_map = new_map
 
 
-@pytest.mark.parametrize('steps, flashes', (
-    (10, 204),
-    (100, 1656),
-))
+@pytest.mark.parametrize(
+    "steps, flashes",
+    (
+        (10, 204),
+        (100, 1656),
+    ),
+)
 def test_count_flashes_per_step(input_data, steps, flashes):
     assert count_flashes_per_step(input_data[0], steps) == flashes
 

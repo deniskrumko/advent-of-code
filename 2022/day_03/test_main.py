@@ -18,11 +18,12 @@ CrZsJsPPZsGzwwsLwLmpwMDw
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
+
 
 def test_get_score_part_1():
     assert get_score_part_1(input_data) == 157

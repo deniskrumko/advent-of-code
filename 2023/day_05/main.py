@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
+INPUT_FILE = Path(__file__).parent / "input.txt"
 
 
 class MapLine:
@@ -63,7 +63,7 @@ class Range:
         """Check if right border is in map line."""
         return map_line.start <= self.right <= map_line.end
 
-    def split_range(self, map_line: MapLine) -> tuple['Range', 'Range']:
+    def split_range(self, map_line: MapLine) -> tuple["Range", "Range"]:
         """Split current range to two new ranges using map line."""
         return (
             Range(left=self.left, right=map_line.end),
@@ -74,9 +74,9 @@ class Range:
 def parse_data(data: str) -> tuple[list[int], list[list]]:
     """Parse string data to seeds and maps."""
     seeds, sections = None, []
-    for section in data.split('\n\n'):
+    for section in data.split("\n\n"):
         if seeds is None:
-            seeds = [int(v) for v in section.split(':')[1].split()]
+            seeds = [int(v) for v in section.split(":")[1].split()]
         else:
             section_map = [MapLine(line) for line in section.splitlines()[1:]]
             sections.append(section_map)
@@ -87,7 +87,7 @@ def parse_data(data: str) -> tuple[list[int], list[list]]:
 def function_1(data: str) -> bool:
     """Get result for puzzle (part 1)."""
     seeds, maps = parse_data(data)
-    min_location = float('+inf')
+    min_location = float("+inf")
     for seed in seeds:
         for map_ in maps:
             for map_line in map_:
@@ -102,15 +102,15 @@ def function_1(data: str) -> bool:
 def function_2(data: str) -> bool:
     """Get result for puzzle (part 2)."""
     seeds, maps = parse_data(data)
-    min_location = float('+inf')
+    min_location = float("+inf")
     for i in range(0, len(seeds), 2):
         walk_result = Range(left=seeds[i], right=seeds[i] + seeds[i + 1]).walk(maps)
         min_location = min(walk_result, min_location)
     return min_location
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

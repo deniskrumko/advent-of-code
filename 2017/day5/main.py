@@ -35,7 +35,7 @@ def jump_maze_2(puzzle):
 
 
 def main():
-    with open('day5/input.txt', 'r') as f:
+    with open("day5/input.txt", "r") as f:
         puzzle = [int(line) for line in f.readlines()]
 
     # puzzle = [0, 3, 0, 1, -3]
@@ -44,5 +44,5 @@ def main():
     print(steps)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

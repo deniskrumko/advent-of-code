@@ -4,13 +4,13 @@ def parse_boarding_pass(boarding_pass: str, x_min=0, x_max=127, y_min=0, y_max=7
         return x_min, y_min
 
     command = boarding_pass[0]
-    if command == 'F':
+    if command == "F":
         x_max = int(x_max - ((x_max - x_min + 1) / 2))
-    if command == 'B':
+    if command == "B":
         x_min = int(x_min + ((x_max - x_min + 1) / 2))
-    if command == 'L':
+    if command == "L":
         y_max = int(y_max - ((y_max - y_min + 1) / 2))
-    if command == 'R':
+    if command == "R":
         y_min = int(y_min + ((y_max - y_min + 1) / 2))
 
     return parse_boarding_pass(boarding_pass[1:], x_min, x_max, y_min, y_max)
@@ -34,8 +34,8 @@ def get_missing_seat_ids(boarding_passes: list) -> set:
     return all_seat_ids - seat_ids
 
 
-if __name__ == '__main__':
-    with open('2020/day_05/input.txt', 'r') as f:
+if __name__ == "__main__":
+    with open("2020/day_05/input.txt", "r") as f:
         input_data = [line.strip() for line in f.readlines()]
-        print(f'Your result (1): {get_max_seat_id(input_data)}')
-        print(f'Your result (2): {get_missing_seat_ids(input_data)}')
+        print(f"Your result (1): {get_max_seat_id(input_data)}")
+        print(f"Your result (2): {get_missing_seat_ids(input_data)}")

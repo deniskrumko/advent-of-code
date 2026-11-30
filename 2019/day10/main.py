@@ -6,10 +6,7 @@ class MonitoringStation:
 
     def __init__(self, space_map: str = None):
         """Initialize class instance."""
-        self._map = [
-            [i for i in line.strip()]
-            for line in space_map.split('\n') if line
-        ]
+        self._map = [[i for i in line.strip()] for line in space_map.split("\n") if line]
         self.width = len(self._map[0])
         self.height = len(self._map)
         self.history = []
@@ -19,10 +16,10 @@ class MonitoringStation:
 
         for line in self._map:
             for value in line:
-                print(value, end='')
+                print(value, end="")
             print()
 
-        input('')
+        input("")
 
     def get_best_position(self) -> tuple:
         """Get best position for monitoring station."""
@@ -31,7 +28,7 @@ class MonitoringStation:
 
         for i in range(self.height):
             for j in range(self.width):
-                if self._map[j][i] == '#':
+                if self._map[j][i] == "#":
                     amount = self.get_amount_of_visible_asteroids(i, j)
                     if amount > max_amount:
                         coordinates = (i, j)
@@ -46,11 +43,11 @@ class MonitoringStation:
             for j in range(self.width):
                 try:
                     # Access map in reverse order
-                    if self._map[j][i] == '#':
+                    if self._map[j][i] == "#":
                         if self.is_visible(station=(x, y), asteroid=(i, j)):
                             counter += 1
                 except IndexError:
-                    raise IndexError(f'j = {j}, i = {i}')
+                    raise IndexError(f"j = {j}, i = {i}")
 
         return counter
 
@@ -73,7 +70,7 @@ class MonitoringStation:
                 break
 
             # Access map in reverse order
-            if self._map[current[1]][current[0]] == '#':
+            if self._map[current[1]][current[0]] == "#":
                 any_other_asteroids = True
 
         return not any_other_asteroids
@@ -82,7 +79,7 @@ class MonitoringStation:
         distance = max(self.width, self.height)
         total_counter = 0
 
-        self._map[station[1]][station[0]] = '@'
+        self._map[station[1]][station[0]] = "@"
 
         while True:
             found_asteroids = False
@@ -98,7 +95,7 @@ class MonitoringStation:
                     except IndexError:
                         break
 
-                    if value == '#':
+                    if value == "#":
                         found_asteroids = True
                         total_counter += 1
                         self._map[current[1]][current[0]] = total_counter
@@ -142,22 +139,21 @@ class MonitoringStation:
         return result
 
 
-if __name__ == '__main__':
-    input_file = '2019/day10/input.txt'
-    print(f'Input file: {input_file}')
+if __name__ == "__main__":
+    input_file = "2019/day10/input.txt"
+    print(f"Input file: {input_file}")
 
-    with open(input_file, 'r') as f:
+    with open(input_file, "r") as f:
         space_map = f.readlines()
-        ms = MonitoringStation(space_map=''.join(space_map))
+        ms = MonitoringStation(space_map="".join(space_map))
         coordinates, count = ms.get_best_position()
         print(
-            f'Best position for monitoring station is {coordinates}'
-            f' with {count} asteroids',
+            f"Best position for monitoring station is {coordinates} with {count} asteroids",
         )
 
         ms.run_vaporisation(station=coordinates)
         asteroid_200 = ms.history[199]
-        print(f'Asteroid #200 that was vaporised is {asteroid_200}')
+        print(f"Asteroid #200 that was vaporised is {asteroid_200}")
 
         code = asteroid_200[0] * 100 + asteroid_200[1]
-        print(f'Secret code: {code}')  # 1707
+        print(f"Secret code: {code}")  # 1707

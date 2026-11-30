@@ -12,7 +12,7 @@ input_data = """
 L|7||
 -L-J|
 L|-JF
-""".strip('\n')
+""".strip("\n")
 
 input_data_2 = """
 7-F7-
@@ -20,7 +20,7 @@ input_data_2 = """
 SJLL7
 |F--J
 LJ.LJ
-""".strip('\n')
+""".strip("\n")
 
 input_data_3 = """
 .F----7F7F7F7F-7....
@@ -33,7 +33,7 @@ L--J.L7...LJS7F-7L7.
 .....|FJLJ|FJ|F7|.LJ
 ....FJL-7.||.||||...
 ....L---J.LJ.LJLJ...
-""".strip('\n')
+""".strip("\n")
 
 input_data_4 = """
 FF7FSF7F7F7F7F7F---7
@@ -46,7 +46,7 @@ L---JF-JLJ.||-FJLJJ7
 7-L-JL7||F7|L7F-7F7|
 L.L7LFJ|||||FJL7||LJ
 L7JLJL-JLJLJL--JLJ.L
-""".strip('\n')
+""".strip("\n")
 
 input_data_5 = """
 ...........
@@ -58,21 +58,25 @@ input_data_5 = """
 .|..|.|..|.
 .L--J.L--J.
 ...........
-""".strip('\n')
+""".strip("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
 
-@pytest.mark.parametrize('value, expected', (
-    (input_data, 4),
-    (input_data_2, 8),
-))
+
+@pytest.mark.parametrize(
+    "value, expected",
+    (
+        (input_data, 4),
+        (input_data_2, 8),
+    ),
+)
 def test_function_1(value, expected):
     assert function_1(value) == expected
 
@@ -81,11 +85,14 @@ def test_function_1_from_file(file_input_data):
     assert function_1(file_input_data) == 6768
 
 
-@pytest.mark.parametrize('value, expected', (
-    (input_data_3, 8),
-    (input_data_4, 10),
-    (input_data_5, 4),
-))
+@pytest.mark.parametrize(
+    "value, expected",
+    (
+        (input_data_3, 8),
+        (input_data_4, 10),
+        (input_data_5, 4),
+    ),
+)
 def test_function_2(value, expected):
     assert function_2(value) == expected
 

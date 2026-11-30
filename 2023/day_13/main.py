@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
+INPUT_FILE = Path(__file__).parent / "input.txt"
 
 
 @dataclass
@@ -47,7 +47,7 @@ def parse_data(data: str) -> list[Puzzle]:
     """Parse puzzle data."""
     return [
         Puzzle([[ch for ch in line] for line in section.splitlines()])
-        for section in data.split('\n\n')
+        for section in data.split("\n\n")
     ]
 
 
@@ -55,8 +55,7 @@ def function_1(data: str, smudge_fix: bool = False) -> bool:
     """Get result for puzzle (part 1)."""
     puzzles = parse_data(data)
     return sum(
-        p.get_hor_reflection(smudge_fix) * 100 + p.get_ver_reflection(smudge_fix)
-        for p in puzzles
+        p.get_hor_reflection(smudge_fix) * 100 + p.get_ver_reflection(smudge_fix) for p in puzzles
     )
 
 
@@ -65,8 +64,8 @@ def function_2(data: str) -> bool:
     return function_1(data, smudge_fix=True)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

@@ -1,5 +1,4 @@
 class Node:
-
     def __init__(self, weight=None, parent=None):
         self.weight = weight
         self.parent = parent
@@ -41,18 +40,18 @@ def get_tower_bottom(nodes):
 def get_nodes_dict(path):
     nodes = {}
 
-    with open(path, 'r') as f:
+    with open(path, "r") as f:
         puzzle = f.readlines()
 
     for line in puzzle:
-        parts = line.split('->')
+        parts = line.split("->")
 
         root_key, weight = parts[0].split()
-        weight = int(weight.replace('(', '').replace(')', ''))
+        weight = int(weight.replace("(", "").replace(")", ""))
         leaves = []
 
         if len(parts) > 1:
-            leaves = [p.strip() for p in parts[1].replace('\n', '').split(',')]
+            leaves = [p.strip() for p in parts[1].replace("\n", "").split(",")]
 
         nodes.setdefault(root_key, Node(weight=weight, parent=None))
 
@@ -95,16 +94,16 @@ def get_fat(nodes, root_key, should_weight=0):
 
 
 def main():
-    nodes = get_nodes_dict(path='day7/input.txt')
+    nodes = get_nodes_dict(path="day7/input.txt")
 
     # nodes['vwkkml'].weight = 148784
 
     bottom = get_tower_bottom(nodes)
 
-    print('bottom node is {}'.format(bottom))
+    print("bottom node is {}".format(bottom))
 
     print(get_fat(nodes, bottom))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

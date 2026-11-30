@@ -36,7 +36,7 @@ def test_get_encryption_weakness():
 
 
 def test_2020_day_09_input():
-    with open('2020/day_09/input.txt', 'r') as f:
+    with open("2020/day_09/input.txt", "r") as f:
         input_data = f.read()
         assert get_incorrect_value(input_data) == 14360655
         assert get_encryption_weakness(input_data) == 1962331

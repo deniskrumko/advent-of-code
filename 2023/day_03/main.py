@@ -3,7 +3,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
+INPUT_FILE = Path(__file__).parent / "input.txt"
 
 
 @dataclass
@@ -13,7 +13,7 @@ class Value:
     value: str
     start: tuple
     end: tuple
-    _regexp = ''
+    _regexp = ""
 
     @classmethod
     def findall(cls, i: int, line: str):
@@ -25,14 +25,14 @@ class Value:
 class Symbol(Value):
     """Class for symbols."""
 
-    _regexp = r'[^0-9.]'
+    _regexp = r"[^0-9.]"
 
     def is_gear(self, numbers) -> int:
         """Check if symbol is a gear.
 
         Returns gear ratio if it's a gear, otherwise - 0.
         """
-        if self.value != '*':
+        if self.value != "*":
             return 0
 
         adjacent_numbers = [n for n in numbers if n.is_adjacent(self)]
@@ -45,7 +45,7 @@ class Symbol(Value):
 class Number(Value):
     """Class for numbers."""
 
-    _regexp = r'\d+'
+    _regexp = r"\d+"
 
     def is_adjacent(self, s: Symbol) -> bool:
         """Check if Number is adjacent to a Symbol."""
@@ -75,8 +75,8 @@ def function_2(data: str) -> bool:
     return sum(s.is_gear(numbers) for s in symbols)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

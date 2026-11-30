@@ -7,19 +7,20 @@ from .main import (
     hasher,
 )
 
-input_data = 'rn=1,cm-,qp=3,cm=2,qp-,pc=4,ot=9,ab=5,pc-,pc=6,ot=7'
+input_data = "rn=1,cm-,qp=3,cm=2,qp-,pc=4,ot=9,ab=5,pc-,pc=6,ot=7"
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
 
+
 def test_hasher():
-    assert hasher('HASH') == 52
+    assert hasher("HASH") == 52
 
 
 def test_function_1():

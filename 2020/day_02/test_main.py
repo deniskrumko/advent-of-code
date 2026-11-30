@@ -7,26 +7,32 @@ from .main import (
 )
 
 input_data = [
-    '1-3 a: abcde',
-    '1-3 b: cdefg',
-    '2-9 c: ccccccccc',
+    "1-3 a: abcde",
+    "1-3 b: cdefg",
+    "2-9 c: ccccccccc",
 ]
 
 
-@pytest.mark.parametrize('line, correct', (
-    (input_data[0], True),
-    (input_data[1], False),
-    (input_data[2], True),
-))
+@pytest.mark.parametrize(
+    "line, correct",
+    (
+        (input_data[0], True),
+        (input_data[1], False),
+        (input_data[2], True),
+    ),
+)
 def test_check_password_policy(line, correct):
     assert check_password_policy(line) is correct
 
 
-@pytest.mark.parametrize('line, correct', (
-    (input_data[0], True),
-    (input_data[1], False),
-    (input_data[2], False),
-))
+@pytest.mark.parametrize(
+    "line, correct",
+    (
+        (input_data[0], True),
+        (input_data[1], False),
+        (input_data[2], False),
+    ),
+)
 def test_check_updated_password_policy(line, correct):
     assert check_updated_password_policy(line) is correct
 

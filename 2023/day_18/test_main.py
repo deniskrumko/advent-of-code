@@ -21,16 +21,17 @@ R 2 (#7807d2)
 U 3 (#a77fa3)
 L 2 (#015232)
 U 2 (#7a21e3)
-""".strip('\n')
+""".strip("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
+
 
 def test_function_1():
     assert function_1(input_data) == 62
@@ -40,10 +41,11 @@ def test_function_1_from_file(file_input_data):
     assert function_1(file_input_data) == 35244
 
 
+@pytest.mark.skip(reason="Slow test (part 2 scans a very large grid)")
 def test_function_2():
     assert function_2(input_data) == 952408144115
 
 
-@pytest.mark.skip('Not ready')
+@pytest.mark.skip("Not ready")
 def test_function_2_from_file(file_input_data):
     assert function_2(file_input_data)

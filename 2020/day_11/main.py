@@ -1,8 +1,8 @@
 from collections import Counter
 
-EMPTY = 'L'
-OCCUPIED = '#'
-FLOOR = '.'
+EMPTY = "L"
+OCCUPIED = "#"
+FLOOR = "."
 
 
 def get_adjacent_seats(x, y, data):
@@ -22,7 +22,7 @@ def get_adjacent_seats(x, y, data):
 
 
 def run_simulation(data: list):
-    new_data = [''] * len(data)
+    new_data = [""] * len(data)
 
     for y, row in enumerate(data):
         for x, seat in enumerate(row):
@@ -51,10 +51,10 @@ def get_stabilized_model(input_data: str):
 
 def get_stabilized_model_count(input_data: str):
     stabilized_model = get_stabilized_model(input_data)
-    return Counter(''.join(stabilized_model))[OCCUPIED]
+    return Counter("".join(stabilized_model))[OCCUPIED]
 
 
-if __name__ == '__main__':
-    with open('2020/day_11/input.txt', 'r') as f:
+if __name__ == "__main__":
+    with open("2020/day_11/input.txt", "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {get_stabilized_model_count(input_data)}')
+        print(f"Your result (1): {get_stabilized_model_count(input_data)}")

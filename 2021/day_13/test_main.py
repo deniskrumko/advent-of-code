@@ -5,7 +5,7 @@ from .main import (
     make_one_fold_and_count,
 )
 
-input_data = '''
+input_data = """
 6,10
 0,14
 9,10
@@ -27,9 +27,9 @@ input_data = '''
 
 fold along y=7
 fold along x=5
-'''.strip().split('\n')
+""".strip().split("\n")
 
-input_expected_map = '''
+input_expected_map = """
 #####
 #...#
 #...#
@@ -37,21 +37,21 @@ input_expected_map = '''
 #####
 .....
 .....
-'''.strip().split('\n')
+""".strip().split("\n")
 
-file_expected_map = '''
+file_expected_map = """
 ..##.####..##..#..#..##..###..###..###.
 ...#....#.#..#.#..#.#..#.#..#.#..#.#..#
 ...#...#..#....#..#.#..#.#..#.#..#.###.
 ...#..#...#.##.#..#.####.###..###..#..#
 #..#.#....#..#.#..#.#..#.#....#.#..#..#
 .##..####..###..##..#..#.#....#..#.###.
-'''.strip().split('\n')
+""".strip().split("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open('2021/day_13/input.txt', 'r') as f:
+    with open("2021/day_13/input.txt", "r") as f:
         return [line.strip() for line in f.readlines()]
 
 
@@ -64,8 +64,8 @@ def prepare_expected_from_map(expected_map):
     expected = {}
     for i in range(len(expected_map)):
         for j in range(len(expected_map[0])):
-            if expected_map[i][j] == '#':
-                expected[(i, j)] = '#'
+            if expected_map[i][j] == "#":
+                expected[(i, j)] = "#"
 
     return expected
 

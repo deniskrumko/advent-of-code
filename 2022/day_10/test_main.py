@@ -152,7 +152,7 @@ addx -11
 noop
 noop
 noop
-""".strip('\n')
+""".strip("\n")
 
 expected = """
 ##..##..##..##..##..##..##..##..##..##..
@@ -161,7 +161,7 @@ expected = """
 #####.....#####.....#####.....#####.....
 ######......######......######......####
 #######.......#######.......#######.....
-""".strip('\n')
+""".strip("\n")
 
 file_expected = """
 ####..##..#.....##..#..#.#....###...##..
@@ -170,16 +170,17 @@ file_expected = """
 #....####.#....#.##.#..#.#....###..#.##.
 #....#..#.#....#..#.#..#.#....#....#..#.
 ####.#..#.####..###..##..####.#.....###.
-""".strip('\n')
+""".strip("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
+
 
 def test_draw_data_and_get_strength():
     assert draw_data(input_data)[0] == 13140
@@ -190,8 +191,8 @@ def test_draw_data_and_get_strength_from_file(file_input_data):
 
 
 def test_draw_data_and_get_result():
-    assert draw_data(input_data)[1] == ''.join(expected.splitlines())
+    assert draw_data(input_data)[1] == "".join(expected.splitlines())
 
 
 def test_draw_data_and_get_result_from_file(file_input_data):
-    assert draw_data(file_input_data)[1] == ''.join(file_expected.splitlines())
+    assert draw_data(file_input_data)[1] == "".join(file_expected.splitlines())

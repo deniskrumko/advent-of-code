@@ -16,43 +16,50 @@ input_data = """
 1 3 2 4 5
 8 6 4 4 1
 1 3 6 7 9
-""".strip('\n')
+""".strip("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
 
-@pytest.mark.parametrize('value, expected', (
-    ('7 6 4 2 1', True),
-    ('7 6 4 2 2', False),
-    ('1 2 7 8 9', False),
-    ('9 7 6 2 1', False),
-    ('1 3 2 4 5', False),
-    ('8 6 4 4 1', False),
-    ('1 3 6 7 9', True),
-))
+
+@pytest.mark.parametrize(
+    "value, expected",
+    (
+        ("7 6 4 2 1", True),
+        ("7 6 4 2 2", False),
+        ("1 2 7 8 9", False),
+        ("9 7 6 2 1", False),
+        ("1 3 2 4 5", False),
+        ("8 6 4 4 1", False),
+        ("1 3 6 7 9", True),
+    ),
+)
 def test_is_safe_report(value, expected):
     report = parse_report(value)
     assert is_safe_report(report) == expected
 
 
-@pytest.mark.parametrize('value, expected', (
-    ('7 6 4 2 1', True),
-    ('1 2 7 8 9', False),
-    ('9 7 6 2 1', False),
-    ('1 3 2 4 5', True),
-    ('8 6 4 4 1', True),
-    ('1 3 6 7 9', True),
-    ('9 1 2 3', True),
-    ('1 2 3 91', True),
-    ('1 2 3 91 5', True),
-    ('1 2 1 3 4', True),
-))
+@pytest.mark.parametrize(
+    "value, expected",
+    (
+        ("7 6 4 2 1", True),
+        ("1 2 7 8 9", False),
+        ("9 7 6 2 1", False),
+        ("1 3 2 4 5", True),
+        ("8 6 4 4 1", True),
+        ("1 3 6 7 9", True),
+        ("9 1 2 3", True),
+        ("1 2 3 91", True),
+        ("1 2 3 91 5", True),
+        ("1 2 1 3 4", True),
+    ),
+)
 def test_is_safe_report_with_errors(value, expected):
     report = parse_report(value)
     assert is_safe_report_with_errors(report) == expected

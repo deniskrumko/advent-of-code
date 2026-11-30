@@ -11,16 +11,17 @@ from .main import (
 input_data = """
 Time:      7  15   30
 Distance:  9  40  200
-""".strip('\n')
+""".strip("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
+
 
 def test_function_1():
     assert function_1(input_data) == function_1a(input_data) == 288

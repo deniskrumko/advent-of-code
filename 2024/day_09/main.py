@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
+INPUT_FILE = Path(__file__).parent / "input.txt"
 
 
 @dataclass
@@ -13,7 +13,7 @@ class Block:
     capacity: int  # how filled then block (0 -> empty)
 
     @classmethod
-    def from_num(cls, i: int, num: int) -> 'Block':
+    def from_num(cls, i: int, num: int) -> "Block":
         """Build block from iteration process."""
         if i % 2 == 1:
             return cls(  # empty block
@@ -62,7 +62,7 @@ class Block:
         self.capacity -= 1
         return self.values.pop()
 
-    def transfuse_to(self, recipient: 'Block'):
+    def transfuse_to(self, recipient: "Block"):
         """Transfuse values from self (donor) to recipient."""
         while True:
             recipient.add(self.pop())
@@ -71,27 +71,23 @@ class Block:
 
     def __str__(self):
         """Get string representation."""
-        return ''.join(
-            str(self.values[i]) if i < self.capacity else '.'
-            for i in range(self.length)
+        return "".join(
+            str(self.values[i]) if i < self.capacity else "." for i in range(self.length)
         )
 
 
 class Puzzle:
     """Puzzle class."""
 
-    def __init__(self, data: str) -> 'Puzzle':
+    def __init__(self, data: str) -> "Puzzle":
         """Initialize class instance."""
-        self.blocks = tuple(
-            Block.from_num(i, int(num))
-            for i, num in enumerate(data.strip())
-        )
+        self.blocks = tuple(Block.from_num(i, int(num)) for i, num in enumerate(data.strip()))
 
     def __str__(self) -> str:
         """Get string representation."""
-        return ''.join(str(b) for b in self.blocks)
+        return "".join(str(b) for b in self.blocks)
 
-    def compact(self) -> 'Puzzle':
+    def compact(self) -> "Puzzle":
         """Compact blocks."""
         left, right = 0, len(self.blocks) - 1
 
@@ -110,7 +106,7 @@ class Puzzle:
 
         return self
 
-    def compact_by_full_blocks(self) -> 'Puzzle':
+    def compact_by_full_blocks(self) -> "Puzzle":
         """Compact blocks by full blocks."""
         for right in range(len(self.blocks) - 1, 0, -1):
             donor = self.blocks[right]
@@ -156,8 +152,8 @@ def function_2(data: str) -> bool:
     return p.checksum
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

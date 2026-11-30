@@ -4,16 +4,16 @@ from collections import (
 )
 
 DIGITS_MAP = {
-    0: 'abcefg',
-    1: 'cf',
-    2: 'acdeg',
-    3: 'acdfg',
-    4: 'bcdf',
-    5: 'abdfg',
-    6: 'abdefg',
-    7: 'acf',
-    8: 'abcdefg',
-    9: 'abcdfg',
+    0: "abcefg",
+    1: "cf",
+    2: "acdeg",
+    3: "acdfg",
+    4: "bcdf",
+    5: "abdfg",
+    6: "abdefg",
+    7: "acf",
+    8: "abcdefg",
+    9: "abcdfg",
 }
 
 INVERTED_DIGITS_MAP = {v: k for k, v in DIGITS_MAP.items()}
@@ -21,7 +21,7 @@ INVERTED_DIGITS_MAP = {v: k for k, v in DIGITS_MAP.items()}
 
 def parse_line(line: str) -> tuple[list]:
     """Parse single line to two lists of input and output values."""
-    two_parts = line.split('|')
+    two_parts = line.split("|")
     return tuple(part.split() for part in two_parts)
 
 
@@ -34,19 +34,21 @@ def get_unique_lengths() -> set:
 def count_unique_values(data: list) -> int:
     """Count amount of unique-length values from input data."""
     unique_lengths: set = get_unique_lengths()
-    return len([
-        output_value
-        for line in data
-        for output_value in parse_line(line)[1]
-        if len(output_value) in unique_lengths
-    ])
+    return len(
+        [
+            output_value
+            for line in data
+            for output_value in parse_line(line)[1]
+            if len(output_value) in unique_lengths
+        ]
+    )
 
 
 def check_possible_mapping(possible_mapping: dict, input_values: list) -> bool:
     """Check if possible mapping is correct or not."""
     decoded_values = []
     for value in input_values:
-        decoded_value = ''.join(sorted(possible_mapping[c] for c in value))
+        decoded_value = "".join(sorted(possible_mapping[c] for c in value))
         decoded_values.append(decoded_value)
 
     return sorted(decoded_values) == sorted(DIGITS_MAP.values())
@@ -72,7 +74,7 @@ def find_correct_mapping(result_map: dict, input_values: list) -> dict:
                                 if check_possible_mapping(possible_mapping, input_values):
                                     return possible_mapping
 
-    raise ValueError('No possible choice')
+    raise ValueError("No possible choice")
 
 
 def decode_output_value(line: str) -> int:
@@ -110,9 +112,9 @@ def decode_output_value(line: str) -> int:
     correct_mapping: dict = find_correct_mapping(result_map, input_values)
 
     # Decode each digit of output value
-    result_digits_str = ''
+    result_digits_str = ""
     for output_value in output_values:
-        decoded_value = ''.join(sorted(correct_mapping[c] for c in output_value))
+        decoded_value = "".join(sorted(correct_mapping[c] for c in output_value))
         result_digits_str += str(INVERTED_DIGITS_MAP[decoded_value])
 
     # Return integer result
@@ -123,8 +125,8 @@ def get_total_four_digit_values(data: list):
     return sum(decode_output_value(line) for line in data)
 
 
-if __name__ == '__main__':
-    with open('2021/day_08/input.txt', 'r') as f:
+if __name__ == "__main__":
+    with open("2021/day_08/input.txt", "r") as f:
         input_data = [i.strip() for i in f.readlines()]
-        print(f'Your result (1): {count_unique_values(input_data)}')
-        print(f'Your result (2): {get_total_four_digit_values(input_data)}')
+        print(f"Your result (1): {count_unique_values(input_data)}")
+        print(f"Your result (2): {get_total_four_digit_values(input_data)}")

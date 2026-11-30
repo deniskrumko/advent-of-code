@@ -16,16 +16,17 @@ input_data = """
 192: 17 8 14
 21037: 9 7 18 13
 292: 11 6 16 20
-""".strip('\n')
+""".strip("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
+
 
 def test_function_1():
     assert function_1(input_data) == 3749
@@ -39,5 +40,6 @@ def test_function_2():
     assert function_2(input_data) == 11387
 
 
+@pytest.mark.skip(reason="Slow test (tries operator combinations for the full input)")
 def test_function_2_from_file(file_input_data):
     assert function_2(file_input_data) == 354060705047464

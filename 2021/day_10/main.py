@@ -1,8 +1,8 @@
-PAIRS = ['[]', '()', '<>', '{}']
+PAIRS = ["[]", "()", "<>", "{}"]
 LEFT_ONLY = [p[0] for p in PAIRS]
 RIGHT_ONLY = [p[1] for p in PAIRS]
-CORRUPTED_SCORE_MAP = {')': 3, ']': 57, '}': 1197, '>': 25137}
-INCOMPLETE_SCORE_MAP = {')': 1, ']': 2, '}': 3, '>': 4}
+CORRUPTED_SCORE_MAP = {")": 3, "]": 57, "}": 1197, ">": 25137}
+INCOMPLETE_SCORE_MAP = {")": 1, "]": 2, "}": 3, ">": 4}
 
 
 def parse_line(line: str) -> tuple:
@@ -20,7 +20,7 @@ def parse_line(line: str) -> tuple:
         found = False
         for pair in PAIRS:
             if pair in line:
-                line = line.replace(pair, '')
+                line = line.replace(pair, "")
                 found = True
 
         if not found:
@@ -54,7 +54,7 @@ def get_score_for_incomplete_line(line: str) -> tuple:
     success, remaining_line = parse_line(line)
     assert success is None
 
-    reversed_line = ''.join(RIGHT_ONLY[LEFT_ONLY.index(c)] for c in reversed(remaining_line))
+    reversed_line = "".join(RIGHT_ONLY[LEFT_ONLY.index(c)] for c in reversed(remaining_line))
     assert parse_line(remaining_line + reversed_line)[0] is True  # check that total line is correct
 
     line_score = 0
@@ -73,8 +73,8 @@ def count_syntax_checker_points_for_incomplete(data: list) -> int:
     return sorted(line_scores)[len(line_scores) // 2]
 
 
-if __name__ == '__main__':
-    with open('2021/day_10/input.txt', 'r') as f:
+if __name__ == "__main__":
+    with open("2021/day_10/input.txt", "r") as f:
         input_data = [i.strip() for i in f.readlines()]
-        print(f'Your result (1): {count_syntax_checker_points_for_corrupted(input_data)}')
-        print(f'Your result (2): {count_syntax_checker_points_for_incomplete(input_data)}')
+        print(f"Your result (1): {count_syntax_checker_points_for_corrupted(input_data)}")
+        print(f"Your result (2): {count_syntax_checker_points_for_incomplete(input_data)}")

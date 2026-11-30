@@ -15,11 +15,12 @@ C Z
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
+
 
 def test_get_total_score():
     assert get_total_score(input_data) == 15

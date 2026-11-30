@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterator
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
+INPUT_FILE = Path(__file__).parent / "input.txt"
 
 
 @dataclass
@@ -33,17 +33,16 @@ class Beam:
 
 UP, RIGHT, DOWN, LEFT = Point(-1, 0), Point(0, 1), Point(1, 0), Point(0, -1)
 MIRRORS_MAP = {
-    '\\': {RIGHT: DOWN, DOWN: RIGHT, LEFT: UP, UP: LEFT},
-    '/': {RIGHT: UP, DOWN: LEFT, LEFT: DOWN, UP: RIGHT},
+    "\\": {RIGHT: DOWN, DOWN: RIGHT, LEFT: UP, UP: LEFT},
+    "/": {RIGHT: UP, DOWN: LEFT, LEFT: DOWN, UP: RIGHT},
 }
 SPLITTERS_MAP = {
-    '|': {RIGHT: [UP, DOWN], DOWN: [DOWN], LEFT: [UP, DOWN], UP: [UP]},
-    '-': {RIGHT: [RIGHT], DOWN: [LEFT, RIGHT], LEFT: [LEFT], UP: [LEFT, RIGHT]},
+    "|": {RIGHT: [UP, DOWN], DOWN: [DOWN], LEFT: [UP, DOWN], UP: [UP]},
+    "-": {RIGHT: [RIGHT], DOWN: [LEFT, RIGHT], LEFT: [LEFT], UP: [LEFT, RIGHT]},
 }
 
 
 class Maze:
-
     def __init__(self, data: str):
         self._data = [[ch for ch in line] for line in data.splitlines()]
         self._energized: set[Point] = set()
@@ -89,14 +88,14 @@ class Maze:
         self._energized.add(next_point)
 
         match val := self._get_value(next_point):
-            case '.':
+            case ".":
                 return [new_beam]
-            case '\\' | '/':
+            case "\\" | "/":
                 return self._reflect(new_beam, val)
-            case '|' | '-':
+            case "|" | "-":
                 return self._split(new_beam, val)
             case _:
-                raise ValueError('Unknown value')
+                raise ValueError("Unknown value")
 
     def _get_value(self, p: Point) -> str:
         """Get value of maze."""
@@ -153,8 +152,8 @@ def function_2(data: str) -> bool:
     return maze.find_most_energized()
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

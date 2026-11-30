@@ -8,8 +8,8 @@ from typing import (
     Callable,
 )
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
-ADD, MUL, CONCAT = '+', '*', '||'
+INPUT_FILE = Path(__file__).parent / "input.txt"
+ADD, MUL, CONCAT = "+", "*", "||"
 
 
 def timer(func: Callable) -> Callable:
@@ -18,8 +18,9 @@ def timer(func: Callable) -> Callable:
         time_start = time.monotonic()
         result = func(*args, **kwargs)
         time_end = time.monotonic()
-        print(f'Operation done in {time_end - time_start:.2f} seconds')
+        print(f"Operation done in {time_end - time_start:.2f} seconds")
         return result
+
     return wrapper
 
 
@@ -29,9 +30,9 @@ class Equation:
     values: tuple[int]
 
     @classmethod
-    def from_str(cls, line: str) -> 'Equation':
+    def from_str(cls, line: str) -> "Equation":
         """Initialize equation fro string."""
-        result, values = line.split(':')
+        result, values = line.split(":")
         return cls(
             result=int(result),
             values=tuple(int(v) for v in values.split()),
@@ -62,10 +63,7 @@ class Equation:
 
 def count_possible(data: str, *allowed_operators: tuple[str]) -> int:
     """Count all possible equations."""
-    return sum(
-        Equation.from_str(line).is_possible(allowed_operators)
-        for line in data.splitlines()
-    )
+    return sum(Equation.from_str(line).is_possible(allowed_operators) for line in data.splitlines())
 
 
 def function_1(data: str) -> bool:
@@ -81,8 +79,8 @@ def function_2(data: str) -> bool:
     return count_possible(data, ADD, MUL, CONCAT)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {timer(function_1)(input_data)}')
-        print(f'Your result (2): {timer(function_2)(input_data)}')
+        print(f"Your result (1): {timer(function_1)(input_data)}")
+        print(f"Your result (2): {timer(function_2)(input_data)}")

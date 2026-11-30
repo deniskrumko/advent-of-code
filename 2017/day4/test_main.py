@@ -6,9 +6,9 @@ from .main import (
 
 def test_passphrase_1():
     passphrase_1_tests = {
-        'aa bb cc dd ee': True,
-        'aa bb cc dd aa': False,
-        'aa bb cc dd aaa': True,
+        "aa bb cc dd ee": True,
+        "aa bb cc dd aa": False,
+        "aa bb cc dd aaa": True,
     }
 
     for test, result in passphrase_1_tests.items():
@@ -17,11 +17,11 @@ def test_passphrase_1():
 
 def test_passphrase_2():
     passphrase_2_tests = {
-        'abcde fghij': True,
-        'abcde xyz ecdab': False,
-        'a ab abc abd abf abj': True,
-        'iiii oiii ooii oooi oooo': True,
-        'oiii ioii iioi iiio': False,
+        "abcde fghij": True,
+        "abcde xyz ecdab": False,
+        "a ab abc abd abf abj": True,
+        "iiii oiii ooii oooi oooo": True,
+        "oiii ioii iioi iiio": False,
     }
 
     for test, result in passphrase_2_tests.items():

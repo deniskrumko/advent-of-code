@@ -2,13 +2,13 @@ import math
 import re
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
+INPUT_FILE = Path(__file__).parent / "input.txt"
 
 
 def parse_data(data: str):
     """Parse initial data."""
-    match = re.match(r'^Time:(?P<times>.+)\nDistance:(?P<distances>.+)$', data).groupdict()
-    return match['times'], match['distances']
+    match = re.match(r"^Time:(?P<times>.+)\nDistance:(?P<distances>.+)$", data).groupdict()
+    return match["times"], match["distances"]
 
 
 def count_winning_v1(t_allowed: int, d_record: int) -> int:
@@ -23,6 +23,7 @@ def count_winning_v1(t_allowed: int, d_record: int) -> int:
 
 def count_winning_v2(t_allowed: int, d_record: int) -> int:
     """Calculating result using math. Math is cool 😎"""
+
     def _floor(x):
         # Custom floor finds prev integer: 5.1 -> 5 and 5.0 -> 4
         return int(x) - ((x - int(x)) == 0)
@@ -58,18 +59,18 @@ def function_1a(data: str) -> bool:
 
 def function_2(data: str) -> bool:
     """Get result for puzzle (part 2, original solution, slow)."""
-    t_allowed, d_record = map(lambda line: int(line.replace(' ', '')), parse_data(data))
+    t_allowed, d_record = map(lambda line: int(line.replace(" ", "")), parse_data(data))
     return count_winning_v1(t_allowed, d_record)
 
 
 def function_2a(data: str) -> bool:
     """Get result for puzzle (part 2, updated solution, fast)."""
-    t_allowed, d_record = map(lambda line: int(line.replace(' ', '')), parse_data(data))
+    t_allowed, d_record = map(lambda line: int(line.replace(" ", "")), parse_data(data))
     return count_winning_v2(t_allowed, d_record)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

@@ -5,7 +5,7 @@ from typing import Generator
 
 def parse_answers(input_data: str) -> Generator:
     """Parse input data with answers."""
-    for group_answers in input_data.split('\n\n'):
+    for group_answers in input_data.split("\n\n"):
         yield group_answers.split()
 
 
@@ -20,8 +20,8 @@ def get_sum_of_answers(input_data: str, unique: bool = False) -> int:
     return sum(len(get_answers_set(group, unique)) for group in parse_answers(input_data))
 
 
-if __name__ == '__main__':
-    with open('2020/day_06/input.txt', 'r') as f:
+if __name__ == "__main__":
+    with open("2020/day_06/input.txt", "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {get_sum_of_answers(input_data, unique=True)}')
-        print(f'Your result (2): {get_sum_of_answers(input_data, unique=False)}')
+        print(f"Your result (1): {get_sum_of_answers(input_data, unique=True)}")
+        print(f"Your result (2): {get_sum_of_answers(input_data, unique=False)}")

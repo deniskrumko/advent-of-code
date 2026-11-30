@@ -20,5 +20,5 @@ def test_orbit_map_checkum():
 
 
 def test_orbit_map_transfers():
-    result = test_map.split() + ['K)YOU', 'I)SAN']
+    result = test_map.split() + ["K)YOU", "I)SAN"]
     assert OrbitMap(result).get_orbital_transfers() == 4

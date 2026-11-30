@@ -22,8 +22,8 @@ def lanternfish_cycle(data: list, days: int) -> int:
     return sum(fishes.values())
 
 
-if __name__ == '__main__':
-    with open('2021/day_06/input.txt', 'r') as f:
-        input_data = [int(i) for i in f.read().split(',')]
-        print(f'Your result (1): {lanternfish_cycle(input_data, days=80)}')
-        print(f'Your result (2): {lanternfish_cycle(input_data, days=256)}')
+if __name__ == "__main__":
+    with open("2021/day_06/input.txt", "r") as f:
+        input_data = [int(i) for i in f.read().split(",")]
+        print(f"Your result (1): {lanternfish_cycle(input_data, days=80)}")
+        print(f"Your result (2): {lanternfish_cycle(input_data, days=256)}")

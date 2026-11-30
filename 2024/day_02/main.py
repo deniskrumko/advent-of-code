@@ -1,13 +1,13 @@
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
+INPUT_FILE = Path(__file__).parent / "input.txt"
 
 
 def is_safe_report_with_errors(report: list[int]) -> bool:
     """Check if report is safe with 1 allowed error."""
     for i in range(-1, len(report)):
         left = report[:i] if i >= 0 else []
-        right = report[i + 1:]
+        right = report[i + 1 :]
         if is_safe_report(report=left + right):
             return True
 
@@ -52,8 +52,8 @@ def function_2(data: str) -> int:
     return sum(is_safe_report_with_errors(parse_report(line)) for line in data.splitlines())
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

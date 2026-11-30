@@ -83,8 +83,8 @@ def find_all_flashed_simultaneously(data: list) -> int:
         step += 1
 
 
-if __name__ == '__main__':
-    with open('2021/day_11/input.txt', 'r') as f:
+if __name__ == "__main__":
+    with open("2021/day_11/input.txt", "r") as f:
         input_data = [[int(char) for char in line.strip()] for line in f.readlines()]
-        print(f'Your result (1): {count_flashes_per_step(input_data, 100)}')
-        print(f'Your result (2): {find_all_flashed_simultaneously(input_data)}')
+        print(f"Your result (1): {count_flashes_per_step(input_data, 100)}")
+        print(f"Your result (2): {find_all_flashed_simultaneously(input_data)}")

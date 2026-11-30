@@ -37,16 +37,17 @@ input_data = """
 75,97,47,61,53
 61,13,29
 97,13,75,29,47
-""".strip('\n')
+""".strip("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
+
 
 def test_function_1():
     assert function_1(input_data) == 143
@@ -56,11 +57,14 @@ def test_function_1_from_file(file_input_data):
     assert function_1(file_input_data) == 4281
 
 
-@pytest.mark.parametrize('value, expected', (
-    ('75,97,47,61,53', '97,75,47,61,53'),
-    ('61,13,29', '61,29,13'),
-    ('97,13,75,29,47', '97,75,47,29,13'),
-))
+@pytest.mark.parametrize(
+    "value, expected",
+    (
+        ("75,97,47,61,53", "97,75,47,61,53"),
+        ("61,13,29", "61,29,13"),
+        ("97,13,75,29,47", "97,75,47,29,13"),
+    ),
+)
 def test_fix_page(value, expected):
     puzzle = Puzzle.parse(input_data)
     assert puzzle.fix_page(Page.parse(value)) == Page.parse(expected)

@@ -4,7 +4,7 @@ from collections import (
 )
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
+INPUT_FILE = Path(__file__).parent / "input.txt"
 
 
 def hasher(line: str) -> int:
@@ -22,16 +22,16 @@ def handle_lenses_in_boxes(instructions: list[str]) -> dict[dict[str, int]]:
     boxes = defaultdict(OrderedDict)
 
     for instruction in instructions:
-        parts = instruction.split('=')
+        parts = instruction.split("=")
         string, power = None, None
 
         if len(parts) == 2:  # instruction like ab=10
             string = parts[0]
             power = int(parts[1])
-        elif instruction.endswith('-'):  # instruction like ab-
-            string = instruction.strip('-')
+        elif instruction.endswith("-"):  # instruction like ab-
+            string = instruction.strip("-")
         else:
-            raise ValueError('wrong value')
+            raise ValueError("wrong value")
 
         box = boxes[hasher(string)]
         if power is not None:
@@ -53,17 +53,17 @@ def get_focal_power(boxes: dict[dict[str, int]]) -> int:
 
 def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
-    return sum(hasher(part) for part in data.strip().split(','))
+    return sum(hasher(part) for part in data.strip().split(","))
 
 
 def function_2(data: str) -> bool:
     """Get result for puzzle (part 2)."""
-    boxes = handle_lenses_in_boxes(data.strip().split(','))
+    boxes = handle_lenses_in_boxes(data.strip().split(","))
     return get_focal_power(boxes)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

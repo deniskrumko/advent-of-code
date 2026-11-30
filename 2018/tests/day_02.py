@@ -11,13 +11,13 @@ class TestInventoryManagementSystemPartOne(TestCase):
     def run(self):
         """Run tests."""
         data = (
-            'abcdef',
-            'bababc',
-            'abbcde',
-            'abcccd',
-            'aabcdd',
-            'abcdee',
-            'ababab',
+            "abcdef",
+            "bababc",
+            "abbcde",
+            "abcccd",
+            "aabcdd",
+            "abcdee",
+            "ababab",
         )
         assert self.solution_class(data).run() == 12
 
@@ -29,12 +29,12 @@ class TestInventoryManagementSystemPartTwo(TestCase):
     def run(self):
         """Run tests."""
         data = (
-            'abcde',
-            'fghij',
-            'klmno',
-            'pqrst',
-            'fguij',
-            'axcye',
-            'wvxyz',
+            "abcde",
+            "fghij",
+            "klmno",
+            "pqrst",
+            "fguij",
+            "axcye",
+            "wvxyz",
         )
-        assert self.solution_class(data).run() == 'fgij'
+        assert self.solution_class(data).run() == "fgij"

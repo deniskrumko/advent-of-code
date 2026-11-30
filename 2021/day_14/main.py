@@ -7,7 +7,7 @@ from collections import (
 def build_template_from_str(template_str: str) -> dict:
     template = defaultdict(int)
     for i in range(len(template_str) - 1):
-        pair = template_str[i:i + 2]
+        pair = template_str[i : i + 2]
         assert len(pair) == 2
         template[pair] += 1
     return template
@@ -18,7 +18,7 @@ def parse_data(data: list) -> tuple[dict, dict]:
 
     rules = {}
     for line in data[2:]:
-        key, value = line.split(' -> ')
+        key, value = line.split(" -> ")
         rules[key] = value
 
     return template, rules
@@ -66,8 +66,8 @@ def find_most_and_least_common_score(data: list, steps: int = 10) -> int:
     return elements[most_common] - elements[least_common]
 
 
-if __name__ == '__main__':
-    with open('2021/day_14/input.txt', 'r') as f:
+if __name__ == "__main__":
+    with open("2021/day_14/input.txt", "r") as f:
         input_data = [line.strip() for line in f.readlines()]
-        print(f'Your result (1): {find_most_and_least_common_score(input_data)}')
+        print(f"Your result (1): {find_most_and_least_common_score(input_data)}")
         # print(f'Your result (2): {find_most_and_least_common_score(input_data, 40)}')

@@ -6,7 +6,7 @@ from .main import (
     parse_data,
 )
 
-input_data = '''
+input_data = """
 NNCB
 
 CH -> B
@@ -25,12 +25,12 @@ BB -> N
 BC -> B
 CC -> N
 CN -> C
-'''.strip().split('\n')
+""".strip().split("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open('2021/day_14/input.txt', 'r') as f:
+    with open("2021/day_14/input.txt", "r") as f:
         return [line.strip() for line in f.readlines()]
 
 
@@ -39,12 +39,15 @@ def file_input_data():
 #     assert find_most_and_least_common_score(file_input_data) == 2194
 
 
-@pytest.mark.parametrize('expected, steps', (
-    ('NCNBCHB', 1),
-    ('NBCCNBBBCBHCB', 2),
-    ('NBBBCNCCNBBNBNBBCHBHHBCHB', 3),
-    ('NBBNBNBBCCNBCNCCNBBNBBNBBBNBBNBBCBHCBHHNHCBBCBHCB', 4),
-))
+@pytest.mark.parametrize(
+    "expected, steps",
+    (
+        ("NCNBCHB", 1),
+        ("NBCCNBBBCBHCB", 2),
+        ("NBBBCNCCNBBNBNBBCHBHHBCHB", 3),
+        ("NBBNBNBBCCNBCNCCNBBNBBNBBBNBBNBBCBHCBHHNHCBBCBHCB", 4),
+    ),
+)
 def test_apply_polymerization_by_steps(expected, steps):
     template, rules = parse_data(input_data)
     apply_polymerization_by_steps(template, rules, steps)

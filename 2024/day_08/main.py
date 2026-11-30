@@ -5,8 +5,8 @@ from functools import cached_property
 from itertools import combinations
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
-OOB, EMPTY = '@', '.'
+INPUT_FILE = Path(__file__).parent / "input.txt"
+OOB, EMPTY = "@", "."
 
 
 @dataclass
@@ -14,13 +14,13 @@ class Point:
     x: int
     y: int
 
-    def __add__(self, other: 'Point') -> 'Point':
+    def __add__(self, other: "Point") -> "Point":
         return Point(self.x + other.x, self.y + other.y)
 
-    def __sub__(self, other: 'Point') -> 'Point':
+    def __sub__(self, other: "Point") -> "Point":
         return Point(self.x - other.x, self.y - other.y)
 
-    def __mul__(self, value: int) -> 'Point':
+    def __mul__(self, value: int) -> "Point":
         return Point(self.x * value, self.y * value)
 
     def __hash__(self) -> int:
@@ -100,8 +100,8 @@ def function_2(data: str) -> bool:
     return Puzzle(data).find_antinodes(max_distance=sys.maxsize, self_count=True)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

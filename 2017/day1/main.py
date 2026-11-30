@@ -26,12 +26,12 @@ def captcha_2(puzzle):
 
 
 def main():
-    with open('day1/input.txt', 'r') as f:
-        puzzle = f.readline().replace('\n', '')
+    with open("day1/input.txt", "r") as f:
+        puzzle = f.readline().replace("\n", "")
 
-    print('Captcha 1: {0}'.format(captcha_1(puzzle)))
-    print('Captcha 2: {0}'.format(captcha_2(puzzle)))
+    print("Captcha 1: {0}".format(captcha_1(puzzle)))
+    print("Captcha 2: {0}".format(captcha_2(puzzle)))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

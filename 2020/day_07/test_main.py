@@ -36,12 +36,12 @@ def test_build_bags_graph():
 
 def test_get_ancestors():
     bags = build_bags_graph(input_data)
-    ancestors = bags['shiny gold'].get_ancestors()
+    ancestors = bags["shiny gold"].get_ancestors()
     assert sorted(x.color for x in ancestors) == [
-        'bright white',
-        'dark orange',
-        'light red',
-        'muted yellow',
+        "bright white",
+        "dark orange",
+        "light red",
+        "muted yellow",
     ]
 
 
@@ -49,16 +49,19 @@ def test_get_bag_parents_amount():
     assert get_bag_parents_amount(input_data) == 4
 
 
-@pytest.mark.parametrize('value, expected', (
-    (input_data, 32),
-    (input_data_2, 126),
-))
+@pytest.mark.parametrize(
+    "value, expected",
+    (
+        (input_data, 32),
+        (input_data_2, 126),
+    ),
+)
 def test_get_bag_childs_amount(value, expected):
     assert get_bag_childs_amount(value) == expected
 
 
 def test_2020_day_07_input():
-    with open('2020/day_07/input.txt', 'r') as f:
+    with open("2020/day_07/input.txt", "r") as f:
         input_data = f.read()
         assert get_bag_parents_amount(input_data) == 265
         assert get_bag_childs_amount(input_data) == 14177

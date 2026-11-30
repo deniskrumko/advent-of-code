@@ -6,10 +6,11 @@ http://adventofcode.com/2017
 
 ### How to run code and tests
 
-```bash
-python3 day1/main.py   # to run code against `input.txt`
+From the `2017` directory, run the solution and its tests with uv.
 
-python3 day1/tests.py  # to run tests from puzzle description
+```bash
+uv run python day1/main.py
+uv run pytest day1
 ```
 
 ### Successfully completed days

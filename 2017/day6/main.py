@@ -24,7 +24,7 @@ def memory_balancer(puzzle):
 
 
 def main():
-    with open('day6/input.txt', 'r') as f:
+    with open("day6/input.txt", "r") as f:
         puzzle = [int(x) for x in f.readline().split()]
 
     # puzzle = [0, 2, 7, 0]
@@ -34,5 +34,5 @@ def main():
     print(last_cycle_steps)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

@@ -4,7 +4,7 @@ from functools import reduce
 
 def get_differences(input_data: str) -> Counter:
     """Count differences between adapter values."""
-    values = sorted([int(value) for value in input_data.strip().split('\n')], reverse=True)
+    values = sorted([int(value) for value in input_data.strip().split("\n")], reverse=True)
     pairs = zip([max(values) + 3] + values, values + [0])
     return Counter(a - b for a, b in pairs)
 
@@ -17,7 +17,7 @@ def get_1_and_3_differences(input_data: str) -> int:
 
 def convert_input_data(input_data: str) -> list:
     """Convert input data string to list of values"""
-    values = sorted([int(value) for value in input_data.strip().split('\n')])
+    values = sorted([int(value) for value in input_data.strip().split("\n")])
     return [0] + values + [max(values) + 3]
 
 
@@ -67,8 +67,8 @@ def count_solutions(input_data: str) -> int:
     return reduce(lambda x, y: x * y, [convert[i] for i in stack_sizes])
 
 
-if __name__ == '__main__':
-    with open('2020/day_10/input.txt', 'r') as f:
+if __name__ == "__main__":
+    with open("2020/day_10/input.txt", "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {get_1_and_3_differences(input_data)}')
-        print(f'Your result (2): {count_solutions(input_data)}')
+        print(f"Your result (1): {get_1_and_3_differences(input_data)}")
+        print(f"Your result (2): {count_solutions(input_data)}")

@@ -8,20 +8,20 @@ from .main import (
 
 @pytest.fixture
 def input_data():
-    test_map = '''
+    test_map = """
     2199943210
     3987894921
     9856789892
     8767896789
     9899965678
-    '''
-    rows = test_map.strip().split('\n')
+    """
+    rows = test_map.strip().split("\n")
     return [[j for j in i.strip()] for i in rows]
 
 
 @pytest.fixture
 def file_input_data():
-    with open('2021/day_09/input.txt', 'r') as f:
+    with open("2021/day_09/input.txt", "r") as f:
         return [[i for i in line.strip()] for line in f.readlines()]
 
 

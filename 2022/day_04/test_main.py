@@ -18,11 +18,12 @@ input_data = """
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
+
 
 def test_count_fully_overlapping_pairs():
     assert count_fully_overlapping_pairs(input_data) == 2

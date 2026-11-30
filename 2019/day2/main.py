@@ -1,9 +1,9 @@
 import operator
 
 __all__ = (
-    'intcode_computer',
-    'intcode_to_list',
-    'intcode_to_str',
+    "intcode_computer",
+    "intcode_to_list",
+    "intcode_to_str",
 )
 
 optcodes = {
@@ -14,12 +14,12 @@ optcodes = {
 
 def intcode_to_list(data) -> list:
     """Convert string intcode to list."""
-    return [int(value) for value in data.split(',')]
+    return [int(value) for value in data.split(",")]
 
 
 def intcode_to_str(data) -> str:
     """Convert list intcode to string."""
-    return ','.join(str(value) for value in data)
+    return ",".join(str(value) for value in data)
 
 
 def intcode_computer(intcode: list) -> str:
@@ -46,7 +46,7 @@ def intcode_computer(intcode: list) -> str:
 
 def run_intcode(input_file: str, a: int, b: int) -> int:
     """Run intcode and get first position value."""
-    with open(input_file, 'r') as f:
+    with open(input_file, "r") as f:
         intcode = intcode_to_list(data=f.readline())
         intcode[1] = a
         intcode[2] = b
@@ -60,15 +60,15 @@ def find_values(input_file: str, expected: int) -> tuple:
             if run_intcode(input_file, i, j) == expected:
                 return i, j
 
-    print('Cannot find pair of values')
+    print("Cannot find pair of values")
     return None, None
 
 
-if __name__ == '__main__':
-    input_file = '2019/day2/input.txt'
-    print(f'Input file: {input_file}')
-    print(f'First value: {run_intcode(input_file, a=12, b=2)}')
+if __name__ == "__main__":
+    input_file = "2019/day2/input.txt"
+    print(f"Input file: {input_file}")
+    print(f"First value: {run_intcode(input_file, a=12, b=2)}")
 
     a, b = find_values(input_file, 19690720)
-    print(f'Pair of values: a={a}, b={b}')
-    print(f'Result value: {100 * a + b}')
+    print(f"Pair of values: a={a}, b={b}")
+    print(f"Result value: {100 * a + b}")

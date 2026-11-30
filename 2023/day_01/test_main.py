@@ -11,7 +11,7 @@ input_data = """
 pqr3stu8vwx
 a1b2c3d4e5f
 treb7uchet
-""".strip('\n')
+""".strip("\n")
 
 input_data_2 = """
 two1nine
@@ -21,16 +21,17 @@ xtwone3four
 4nineeightseven2
 zoneight234
 7pqrstsixteen
-""".strip('\n')
+""".strip("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
+
 
 def test_function_1():
     assert function_1(input_data) == 142

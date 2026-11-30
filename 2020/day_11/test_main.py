@@ -39,6 +39,6 @@ def test_get_stabilized_model_count():
 
 
 def test_2020_day_11_input():
-    with open('2020/day_11/input.txt', 'r') as f:
+    with open("2020/day_11/input.txt", "r") as f:
         input_data = f.read()
         assert get_stabilized_model_count(input_data) == 2346

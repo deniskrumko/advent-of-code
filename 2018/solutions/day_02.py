@@ -11,7 +11,7 @@ from libs import (
 class InventoryManagementSystemPartOne(Solution):
     """Inventory Management System. Part I."""
 
-    data_file = 'inputs/day_02.txt'
+    data_file = "inputs/day_02.txt"
 
     def run(self):
         """Run solution."""
@@ -29,7 +29,7 @@ class InventoryManagementSystemPartOne(Solution):
 class InventoryManagementSystemPartTwo(Solution):
     """Inventory Management System. Part II."""
 
-    data_file = 'inputs/day_02.txt'
+    data_file = "inputs/day_02.txt"
 
     def run(self):
         """Run solution.
@@ -54,4 +54,4 @@ class InventoryManagementSystemPartTwo(Solution):
 
     def get_common(self, a, b):
         """Get string of common characters between two similar strings."""
-        return ''.join(x for x, y in zip(a, b) if x == y)
+        return "".join(x for x, y in zip(a, b) if x == y)

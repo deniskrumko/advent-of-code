@@ -12,9 +12,12 @@ input_data = [
 ]
 
 
-@pytest.mark.parametrize('numbers_amount, expected', (
-    (2, 514579),
-    (3, 241861950),
-))
+@pytest.mark.parametrize(
+    "numbers_amount, expected",
+    (
+        (2, 514579),
+        (3, 241861950),
+    ),
+)
 def test_expense_report(numbers_amount, expected):
     assert expense_report(input_data, numbers_amount) == expected

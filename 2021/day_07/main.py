@@ -24,8 +24,8 @@ def find_min_fuel_consumption(data: list[int], variant: int) -> int:
     return func(data, position)
 
 
-if __name__ == '__main__':
-    with open('2021/day_07/input.txt', 'r') as f:
-        input_data = [int(i) for i in f.read().split(',')]
-        print(f'Your result (1): {find_min_fuel_consumption(input_data, 1)}')
-        print(f'Your result (2): {find_min_fuel_consumption(input_data, 2)}')
+if __name__ == "__main__":
+    with open("2021/day_07/input.txt", "r") as f:
+        input_data = [int(i) for i in f.read().split(",")]
+        print(f"Your result (1): {find_min_fuel_consumption(input_data, 1)}")
+        print(f"Your result (2): {find_min_fuel_consumption(input_data, 2)}")

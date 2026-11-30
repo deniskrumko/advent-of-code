@@ -17,22 +17,26 @@ input_data = """
 ..........
 .......#..
 #...#.....
-""".strip('\n')
+""".strip("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
 
-@pytest.mark.parametrize('expansion_size, expected', (
-    (2, 374),
-    (10, 1030),
-    (100, 8410),
-))
+
+@pytest.mark.parametrize(
+    "expansion_size, expected",
+    (
+        (2, 374),
+        (10, 1030),
+        (100, 8410),
+    ),
+)
 def test_function_1(expansion_size, expected):
     assert function_1(input_data, expansion_size) == expected
 

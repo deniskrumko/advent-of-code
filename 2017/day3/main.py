@@ -1,4 +1,3 @@
-
 class ManhattanDistance:
     """Class for calculation of manhattan distance for spiral stored numbers"""
 
@@ -60,7 +59,6 @@ class ManhattanDistance:
 
 
 class AdjacentSquares:
-
     def __init__(self, end_number):
         """Initialization method."""
         self.end_number = end_number
@@ -75,15 +73,15 @@ class AdjacentSquares:
 
     def coord(self, direction):
         direction_map = {
-            'up': (self.coordinates[0], self.coordinates[1] + 1),
-            'down': (self.coordinates[0], self.coordinates[1] - 1),
-            'left': (self.coordinates[0] - 1, self.coordinates[1]),
-            'right': (self.coordinates[0] + 1, self.coordinates[1]),
+            "up": (self.coordinates[0], self.coordinates[1] + 1),
+            "down": (self.coordinates[0], self.coordinates[1] - 1),
+            "left": (self.coordinates[0] - 1, self.coordinates[1]),
+            "right": (self.coordinates[0] + 1, self.coordinates[1]),
         }
         return direction_map[direction]
 
     def check_coordinates(self, *args):
-        directions = set(['up', 'down', 'left', 'right'])
+        directions = set(["up", "down", "left", "right"])
         existing = set(args)
         not_existing = directions - existing
 
@@ -100,31 +98,31 @@ class AdjacentSquares:
         return True
 
     def get_direction(self):
-        if self.check_coordinates('left'):
-            return 'up'
+        if self.check_coordinates("left"):
+            return "up"
 
-        if self.check_coordinates('left', 'down'):
-            return 'up'
+        if self.check_coordinates("left", "down"):
+            return "up"
 
-        if self.check_coordinates('down'):
-            return 'left'
+        if self.check_coordinates("down"):
+            return "left"
 
-        if self.check_coordinates('right', 'down'):
-            return 'left'
+        if self.check_coordinates("right", "down"):
+            return "left"
 
-        if self.check_coordinates('right'):
-            return 'down'
+        if self.check_coordinates("right"):
+            return "down"
 
-        if self.check_coordinates('right', 'up'):
-            return 'down'
+        if self.check_coordinates("right", "up"):
+            return "down"
 
-        if self.check_coordinates('up'):
-            return 'right'
+        if self.check_coordinates("up"):
+            return "right"
 
-        if self.check_coordinates('up', 'left'):
-            return 'right'
+        if self.check_coordinates("up", "left"):
+            return "right"
 
-        return 'right'
+        return "right"
 
     def get_adjacent_sum(self):
         result_sum = 0
@@ -170,21 +168,21 @@ class ManhattanDistance2(AdjacentSquares):
 
 
 def main():
-    with open('day3/input.txt', 'r') as f:
+    with open("day3/input.txt", "r") as f:
         puzzle = int(f.readline())
 
     distance = ManhattanDistance(puzzle).result
     adjacent = AdjacentSquares(puzzle).result
-    print('Manhattan distance: {0}'.format(distance))
-    print('Adjacent: {0}'.format(adjacent))
+    print("Manhattan distance: {0}".format(distance))
+    print("Adjacent: {0}".format(adjacent))
 
-    print('\nCalculation of manhattan distance\n')
-    print('In this time program builds spiral with {} numbers'.format(puzzle))
-    print('It takes a while...')
+    print("\nCalculation of manhattan distance\n")
+    print("In this time program builds spiral with {} numbers".format(puzzle))
+    print("It takes a while...")
 
     distance2 = ManhattanDistance2(puzzle).result
-    print('\nManhattan distance (dumb way): {0}'.format(distance2))
+    print("\nManhattan distance (dumb way): {0}".format(distance2))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

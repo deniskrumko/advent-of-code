@@ -5,7 +5,7 @@ from .main import (
     get_count_of_all_paths,
 )
 
-input_data_1 = '''
+input_data_1 = """
 start-A
 start-b
 A-c
@@ -13,9 +13,9 @@ A-b
 b-d
 A-end
 b-end
-'''.strip().split('\n')
+""".strip().split("\n")
 
-input_data_1_paths = '''
+input_data_1_paths = """
 start,A,b,A,c,A,end
 start,A,b,A,end
 start,A,b,end
@@ -26,9 +26,9 @@ start,A,end
 start,b,A,c,A,end
 start,b,A,end
 start,b,end
-'''.strip().split('\n')
+""".strip().split("\n")
 
-input_data_1_paths_for_walk_2 = '''
+input_data_1_paths_for_walk_2 = """
 start,A,b,A,b,A,c,A,end
 start,A,b,A,b,A,end
 start,A,b,A,b,end
@@ -65,9 +65,9 @@ start,b,d,b,A,c,A,end
 start,b,d,b,A,end
 start,b,d,b,end
 start,b,end
-'''.strip().split('\n')
+""".strip().split("\n")
 
-input_data_2 = '''
+input_data_2 = """
 dc-end
 HN-start
 start-kj
@@ -78,9 +78,9 @@ HN-end
 kj-sa
 kj-HN
 kj-dc
-'''.strip().split('\n')
+""".strip().split("\n")
 
-input_data_2_paths = '''
+input_data_2_paths = """
 start,HN,dc,HN,end
 start,HN,dc,HN,kj,HN,end
 start,HN,dc,end
@@ -100,9 +100,9 @@ start,kj,HN,dc,end
 start,kj,HN,end
 start,kj,dc,HN,end
 start,kj,dc,end
-'''.strip().split('\n')
+""".strip().split("\n")
 
-input_data_3 = '''
+input_data_3 = """
 fs-end
 he-DX
 fs-he
@@ -121,28 +121,34 @@ he-WI
 zg-he
 pj-fs
 start-RW
-'''.strip().split('\n')
+""".strip().split("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open('2021/day_12/input.txt', 'r') as f:
+    with open("2021/day_12/input.txt", "r") as f:
         return [line.strip() for line in f.readlines()]
 
 
-@pytest.mark.parametrize('data, expected_paths', (
-    (input_data_1, input_data_1_paths),
-    (input_data_2, input_data_2_paths),
-))
+@pytest.mark.parametrize(
+    "data, expected_paths",
+    (
+        (input_data_1, input_data_1_paths),
+        (input_data_2, input_data_2_paths),
+    ),
+)
 def test_find_all_paths(data, expected_paths):
     assert sorted(find_all_paths(data)) == sorted(expected_paths)
 
 
-@pytest.mark.parametrize('data, expected_count', (
-    (input_data_1, 10),
-    (input_data_2, 19),
-    (input_data_3, 226),
-))
+@pytest.mark.parametrize(
+    "data, expected_count",
+    (
+        (input_data_1, 10),
+        (input_data_2, 19),
+        (input_data_3, 226),
+    ),
+)
 def test_get_count_of_all_paths(data, expected_count):
     assert get_count_of_all_paths(data) == expected_count
 
@@ -155,11 +161,14 @@ def test_find_all_paths_for_method_2():
     assert sorted(find_all_paths(input_data_1, 2)) == sorted(input_data_1_paths_for_walk_2)
 
 
-@pytest.mark.parametrize('data, expected_count', (
-    (input_data_1, 36),
-    (input_data_2, 103),
-    (input_data_3, 3509),
-))
+@pytest.mark.parametrize(
+    "data, expected_count",
+    (
+        (input_data_1, 36),
+        (input_data_2, 103),
+        (input_data_3, 3509),
+    ),
+)
 def test_get_count_of_all_paths_2(data, expected_count):
     assert get_count_of_all_paths(data, walk_method=2) == expected_count
 

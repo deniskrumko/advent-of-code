@@ -5,23 +5,23 @@ from itertools import cycle
 from pathlib import Path
 from typing import Callable
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
-START_NODE, END_NODE = 'AAA', 'ZZZ'
-START_CHAR, END_CHAR = 'A', 'Z'
+INPUT_FILE = Path(__file__).parent / "input.txt"
+START_NODE, END_NODE = "AAA", "ZZZ"
+START_CHAR, END_CHAR = "A", "Z"
 
 
 class Node:
     """Class for storing node and left/right neighboor."""
 
     name: str = None
-    left: 'Node' = None
-    right: 'Node' = None
+    left: "Node" = None
+    right: "Node" = None
 
     def __repr__(self):
-        return f'<Node: {self.name}>'
+        return f"<Node: {self.name}>"
 
-    def make_step(self, command: str) -> 'Node':
-        return self.left if command == 'L' else self.right
+    def make_step(self, command: str) -> "Node":
+        return self.left if command == "L" else self.right
 
     def walk(self, instructions: str, is_finished: Callable) -> int:
         """Walk instructions until reaching the end."""
@@ -46,11 +46,11 @@ def parse_data(data: str) -> tuple[str, dict[str, Node]]:
         if not line:
             continue
 
-        m = re.match(r'(?P<node>\w{3}) = \((?P<left>\w{3}), (?P<right>\w{3})\)', line).groupdict()
-        node = nodes[m['node']]
-        node.name = m['node']
-        node.left = nodes[m['left']]
-        node.right = nodes[m['right']]
+        m = re.match(r"(?P<node>\w{3}) = \((?P<left>\w{3}), (?P<right>\w{3})\)", line).groupdict()
+        node = nodes[m["node"]]
+        node.name = m["node"]
+        node.left = nodes[m["left"]]
+        node.right = nodes[m["right"]]
 
     return instructions, nodes
 
@@ -72,8 +72,8 @@ def function_2(data: str) -> bool:
     return math.lcm(*steps_taken)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

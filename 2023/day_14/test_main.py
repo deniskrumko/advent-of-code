@@ -18,7 +18,7 @@ O.#..O.#.#
 .......O..
 #....###..
 #OO..#....
-""".strip('\n')
+""".strip("\n")
 
 input_data_north = """
 OOOO.#.O..
@@ -31,7 +31,7 @@ O..#.OO...
 ..O.......
 #....###..
 #....#....
-""".strip('\n')
+""".strip("\n")
 
 input_data_cycle_1 = """
 .....#....
@@ -44,7 +44,7 @@ input_data_cycle_1 = """
 ......OOOO
 #...O###..
 #..OO#....
-""".strip('\n')
+""".strip("\n")
 
 input_data_cycle_2 = """
 .....#....
@@ -57,7 +57,7 @@ input_data_cycle_2 = """
 .......OOO
 #..OO###..
 #.OOO#...O
-""".strip('\n')
+""".strip("\n")
 
 input_data_cycle_3 = """
 .....#....
@@ -70,16 +70,17 @@ input_data_cycle_3 = """
 .......OOO
 #...O###.O
 #.OOO#...O
-""".strip('\n')
+""".strip("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
+
 
 def test_function_1():
     assert function_1(input_data) == 136
@@ -103,11 +104,14 @@ def test_tilt():
     assert (p.tilt_north().df == expected.df).all().all()
 
 
-@pytest.mark.parametrize('cycles, expected', (
-    (1, input_data_cycle_1),
-    (2, input_data_cycle_2),
-    (3, input_data_cycle_3),
-))
+@pytest.mark.parametrize(
+    "cycles, expected",
+    (
+        (1, input_data_cycle_1),
+        (2, input_data_cycle_2),
+        (3, input_data_cycle_3),
+    ),
+)
 def test_cycle_tilt(cycles, expected):
     p = Puzzle(input_data)
     expected = Puzzle(expected)

@@ -1,9 +1,9 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
-START_VALUE = 'S'
-EMPTY_VALUE = '.'
+INPUT_FILE = Path(__file__).parent / "input.txt"
+START_VALUE = "S"
+EMPTY_VALUE = "."
 
 
 @dataclass
@@ -60,7 +60,7 @@ class Matrix:
         for p in self.iter_points():
             if self.get_value(p) == START_VALUE:
                 return p
-        raise ValueError('No starting point in matrix')
+        raise ValueError("No starting point in matrix")
 
     def walk(
         self,
@@ -82,12 +82,12 @@ class Matrix:
 
 UP, RIGHT, DOWN, LEFT = Point(-1, 0), Point(0, 1), Point(1, 0), Point(0, -1)
 PIPE_MOVES = {
-    'L': (Move(fr=DOWN, to=RIGHT), Move(fr=LEFT, to=UP)),
-    'F': (Move(fr=UP, to=RIGHT), Move(fr=LEFT, to=DOWN)),
-    '7': (Move(fr=RIGHT, to=DOWN), Move(fr=UP, to=LEFT)),
-    'J': (Move(fr=DOWN, to=LEFT), Move(fr=RIGHT, to=UP)),
-    '-': (Move(fr=RIGHT, to=RIGHT), Move(fr=LEFT, to=LEFT)),
-    '|': (Move(fr=UP, to=UP), Move(fr=DOWN, to=DOWN)),
+    "L": (Move(fr=DOWN, to=RIGHT), Move(fr=LEFT, to=UP)),
+    "F": (Move(fr=UP, to=RIGHT), Move(fr=LEFT, to=DOWN)),
+    "7": (Move(fr=RIGHT, to=DOWN), Move(fr=UP, to=LEFT)),
+    "J": (Move(fr=DOWN, to=LEFT), Move(fr=RIGHT, to=UP)),
+    "-": (Move(fr=RIGHT, to=RIGHT), Move(fr=LEFT, to=LEFT)),
+    "|": (Move(fr=UP, to=UP), Move(fr=DOWN, to=DOWN)),
 }
 
 
@@ -131,7 +131,7 @@ def replace_start_value(
             break
 
     if replacement is None:
-        raise ValueError('No replacement for start value')
+        raise ValueError("No replacement for start value")
 
     matrix.set_value(start_point, replacement)
     return matrix
@@ -145,7 +145,7 @@ def get_first_move(start_point, matrix) -> tuple[Point, str, Point]:
         if is_allowed_for_start(new_value, direction):
             return new_point, new_value, direction
     else:
-        raise ValueError('No allowed directions for start point')
+        raise ValueError("No allowed directions for start point")
 
 
 def get_walked(matrix) -> tuple[set[Point], Point, Point, Point]:
@@ -216,25 +216,25 @@ def function_2(data: str) -> bool:
             continue
 
         match value := matrix.get_value(p):
-            case '|':  # hit wall -> switch status
+            case "|":  # hit wall -> switch status
                 status = switch_status(status)
-            case '-':  # walking on pipe
+            case "-":  # walking on pipe
                 continue
-            case 'L' | 'F':  # hit flat corner -> start walking on pipe
+            case "L" | "F":  # hit flat corner -> start walking on pipe
                 edge_start = value
-            case '7' | 'J':  # hit shart corner -> get off the pipe -> optionally switch status
-                if edge_start == 'L' and value == '7':
+            case "7" | "J":  # hit shart corner -> get off the pipe -> optionally switch status
+                if edge_start == "L" and value == "7":
                     status = switch_status(status)
-                if edge_start == 'F' and value == 'J':
+                if edge_start == "F" and value == "J":
                     status = switch_status(status)
             case _:
-                raise ValueError(f'undefined value: {value}')
+                raise ValueError(f"undefined value: {value}")
 
     return total
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

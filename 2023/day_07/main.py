@@ -6,10 +6,10 @@ from functools import partial
 from pathlib import Path
 from typing import Generator
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
-DEFAULT_DECK = 'AKQJT98765432'
-DECK_WITH_JOKER = 'AKQT98765432J'
-JOKER = 'J'
+INPUT_FILE = Path(__file__).parent / "input.txt"
+DEFAULT_DECK = "AKQJT98765432"
+DECK_WITH_JOKER = "AKQT98765432J"
+JOKER = "J"
 
 
 def n_of_a_kind(n: int, cards: str) -> bool:
@@ -35,11 +35,11 @@ def high_card(cards: str) -> bool:
 HANDS = [
     partial(n_of_a_kind, n=5),  # 0 - five of a kind
     partial(n_of_a_kind, n=4),  # 1 - four of a kind
-    full_house,                 # 2 - full house
+    full_house,  # 2 - full house
     partial(n_of_a_kind, n=3),  # 3 - three of a kind
-    partial(n_pairs, n=2),      # 4 - two pairs
-    partial(n_pairs, n=1),      # 5 - one pair
-    high_card,                  # 6 - high card
+    partial(n_pairs, n=2),  # 4 - two pairs
+    partial(n_pairs, n=1),  # 5 - one pair
+    high_card,  # 6 - high card
 ]
 
 
@@ -67,7 +67,7 @@ def joker_pretend(cards: str) -> str:
         return cards
 
     if set(cards) == {JOKER}:  # Single corner case
-        return 'AAAAA'
+        return "AAAAA"
 
     not_jokers = [c for c in DECK_WITH_JOKER[:-1] if c in cards]
     best_cards, best_hand = cards, get_hand(cards)
@@ -117,8 +117,8 @@ def function_2(data: str) -> bool:
     return function_1(data, joker=True)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {function_1(input_data)}')
-        print(f'Your result (2): {function_2(input_data)}')
+        print(f"Your result (1): {function_1(input_data)}")
+        print(f"Your result (2): {function_2(input_data)}")

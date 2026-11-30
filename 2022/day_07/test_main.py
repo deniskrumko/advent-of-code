@@ -30,16 +30,17 @@ $ ls
 8033020 d.log
 5626152 d.ext
 7214296 k
-""".strip('\n')
+""".strip("\n")
 
 
 @pytest.fixture
 def file_input_data():
-    with open(INPUT_FILE, 'r') as f:
+    with open(INPUT_FILE, "r") as f:
         return f.read()
 
 
 # TESTS
+
 
 def test_get_small_dirs_total_size():
     assert get_small_dirs_total_size(input_data) == 95437

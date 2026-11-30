@@ -22,9 +22,9 @@ def run_program(program: list, prevent_loop: bool) -> Optional[int]:
 
         command, value = program[position].strip().split()
         jump = 1
-        if command == 'acc':
+        if command == "acc":
             accumulator += int(value)
-        if command == 'jmp':
+        if command == "jmp":
             jump = int(value)
 
         history.append(position)
@@ -36,10 +36,10 @@ def get_modified_programs(input_data: list) -> Generator:
     yield input_data  # First attempt is original unmodified program
 
     for i, line in enumerate(input_data):
-        if 'jmp' in line:
-            new_line = line.replace('jmp', 'nop')
-        elif 'nop' in line:
-            new_line = line.replace('nop', 'jmp')
+        if "jmp" in line:
+            new_line = line.replace("jmp", "nop")
+        elif "nop" in line:
+            new_line = line.replace("nop", "jmp")
         else:
             continue
 
@@ -56,8 +56,8 @@ def get_fixed_program_result(input_data) -> Optional[int]:
             return result
 
 
-if __name__ == '__main__':
-    with open('2020/day_08/input.txt', 'r') as f:
+if __name__ == "__main__":
+    with open("2020/day_08/input.txt", "r") as f:
         input_data = f.readlines()
-        print(f'Your result (1): {run_program(input_data, prevent_loop=True)}')
-        print(f'Your result (2): {get_fixed_program_result(input_data)}')
+        print(f"Your result (1): {run_program(input_data, prevent_loop=True)}")
+        print(f"Your result (2): {get_fixed_program_result(input_data)}")

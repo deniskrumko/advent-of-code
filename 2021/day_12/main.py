@@ -8,7 +8,7 @@ def build_tree(data: list) -> dict:
     """Build tree of connecting caves."""
     tree = defaultdict(set)
     for line in data:
-        a, b = line.split('-')
+        a, b = line.split("-")
         tree[a].add(b)
         tree[b].add(a)
 
@@ -21,10 +21,10 @@ def walk_tree_1(tree, walked_path: list, total_paths: list, current_point: str) 
     Allows to visit small caves only once and large caves - any number of times.
     """
     for direction in tree[current_point]:
-        if direction == 'start':
+        if direction == "start":
             continue
 
-        if direction == 'end':
+        if direction == "end":
             total_paths.append(walked_path + [current_point, direction])
             continue
 
@@ -43,10 +43,10 @@ def walk_tree_2(tree, walked_path: list, total_paths: list, current_point: str) 
     walked_path = walked_path + [current_point]
 
     for direction in tree[current_point]:
-        if direction == 'start':
+        if direction == "start":
             continue
 
-        if direction == 'end':
+        if direction == "end":
             total_paths.append(walked_path + [direction])
             continue
 
@@ -66,8 +66,8 @@ def find_all_paths(data: list, walk_method: int = 1) -> list[str]:
     total_paths = []
 
     walk_func = {1: walk_tree_1, 2: walk_tree_2}[walk_method]
-    walk_func(tree, walked_path=[], total_paths=total_paths, current_point='start')
-    return [','.join(path) for path in total_paths]
+    walk_func(tree, walked_path=[], total_paths=total_paths, current_point="start")
+    return [",".join(path) for path in total_paths]
 
 
 def get_count_of_all_paths(data: list, walk_method: int = 1) -> int:
@@ -75,8 +75,8 @@ def get_count_of_all_paths(data: list, walk_method: int = 1) -> int:
     return len(find_all_paths(data, walk_method))
 
 
-if __name__ == '__main__':
-    with open('2021/day_12/input.txt', 'r') as f:
+if __name__ == "__main__":
+    with open("2021/day_12/input.txt", "r") as f:
         input_data = [line.strip() for line in f.readlines()]
-        print(f'Your result (1): {get_count_of_all_paths(input_data, 1)}')
-        print(f'Your result (2): {get_count_of_all_paths(input_data, 2)}')
+        print(f"Your result (1): {get_count_of_all_paths(input_data, 1)}")
+        print(f"Your result (2): {get_count_of_all_paths(input_data, 2)}")

@@ -10,7 +10,7 @@ from libs import (
 class ChronalCalibrationPartOne(Solution):
     """Chronal calibration. Part I."""
 
-    data_file = 'inputs/day_01.txt'
+    data_file = "inputs/day_01.txt"
 
     def run(self):
         """Get sum of all values."""
@@ -21,7 +21,7 @@ class ChronalCalibrationPartOne(Solution):
 class ChronalCalibrationPartTwo(Solution):
     """Chronal calibration. Part II."""
 
-    data_file = 'inputs/day_01.txt'
+    data_file = "inputs/day_01.txt"
 
     def run(self):
         """Get first occurency of repeated frequency."""

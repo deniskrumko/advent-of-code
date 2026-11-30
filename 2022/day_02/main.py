@@ -1,9 +1,9 @@
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
+INPUT_FILE = Path(__file__).parent / "input.txt"
 
-ABC_CODES = 'ABC'
-XYZ_CODES = 'XYZ'
+ABC_CODES = "ABC"
+XYZ_CODES = "XYZ"
 GAMES_LEN = len(ABC_CODES)
 
 
@@ -24,7 +24,7 @@ def get_game_score(op_move: str, my_move: str) -> int:
     else:
         score = 0
 
-    score += (my_index + 1)
+    score += my_index + 1
     return score
 
 
@@ -49,8 +49,8 @@ def get_total_score_with_new_rules(data: str):
     return sum(get_game_score(*x) for x in games)
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {get_total_score(input_data)}')
-        print(f'Your result (2): {get_total_score_with_new_rules(input_data)}')
+        print(f"Your result (1): {get_total_score(input_data)}")
+        print(f"Your result (2): {get_total_score_with_new_rules(input_data)}")

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-INPUT_FILE = Path(__file__).parent / 'input.txt'
+INPUT_FILE = Path(__file__).parent / "input.txt"
 LINE = 40
 
 
@@ -10,9 +10,9 @@ def draw_data(data: str, display: bool = False) -> bool:
     X = 1
     acc = None
     strength = 0
-    output = ''
+    output = ""
 
-    commands = ' '.join(data.splitlines()).split()
+    commands = " ".join(data.splitlines()).split()
     checkpoints = set(range(20, 221, LINE))
 
     for cycle, command in enumerate(commands):
@@ -27,20 +27,20 @@ def draw_data(data: str, display: bool = False) -> bool:
             acc = int(command)
             state = 2
 
-        if command == 'addx':
+        if command == "addx":
             state = 1
 
-        output += '#' if (X - 1 <= cycle % 40 <= X + 1) else '.'
+        output += "#" if (X - 1 <= cycle % 40 <= X + 1) else "."
         if display and len(output) % LINE == 0:
-            better_looking = output.replace('#', '█')
-            print(better_looking[len(output) - LINE: len(output)])
+            better_looking = output.replace("#", "█")
+            print(better_looking[len(output) - LINE : len(output)])
 
     return strength, output
 
 
-if __name__ == '__main__':
-    with open(INPUT_FILE, 'r') as f:
+if __name__ == "__main__":
+    with open(INPUT_FILE, "r") as f:
         input_data = f.read()
-        print(f'Your result (1): {draw_data(input_data)[0]}')
-        print('Your result (2): ')
+        print(f"Your result (1): {draw_data(input_data)[0]}")
+        print("Your result (2): ")
         draw_data(input_data, display=True)

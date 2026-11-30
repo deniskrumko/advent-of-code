@@ -1,4 +1,3 @@
-
 def passphrase_check_1(passphrase):
     """Passphrase check 1 - all words are unique."""
     words = passphrase.split()
@@ -9,7 +8,7 @@ def passphrase_check_1(passphrase):
 def passphrase_check_2(passphrase):
     """Passphrase check 1 - no anagrams between words."""
     words = passphrase.split()
-    anagrams = [''.join(sorted(word)) for word in words]
+    anagrams = ["".join(sorted(word)) for word in words]
     unique_anagrams = set(anagrams)
     return len(anagrams) == len(unique_anagrams)
 
@@ -26,15 +25,15 @@ def calculate_valid_passphrases(check, puzzle):
 
 
 def main():
-    with open('day4/input.txt', 'r') as f:
+    with open("day4/input.txt", "r") as f:
         puzzle = f.readlines()
 
     p1 = calculate_valid_passphrases(passphrase_check_1, puzzle)
     p2 = calculate_valid_passphrases(passphrase_check_2, puzzle)
 
-    print('Passphrase 1 - valid amount is {}'.format(p1))
-    print('Passphrase 2 - valid amount is {}'.format(p2))
+    print("Passphrase 1 - valid amount is {}".format(p1))
+    print("Passphrase 2 - valid amount is {}".format(p2))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

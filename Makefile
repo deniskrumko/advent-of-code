@@ -21,6 +21,7 @@ commit-and-push: check
 	@echo "--------------------------------"
 	@echo "👀  Modified files:"
 	@git status -s
+	@echo "--------------------------------"
 	@git add .
 	@git commit -m "$(CURRENT_DAY)" -q
 	@echo "✅  Created commit $(CURRENT_DAY)"

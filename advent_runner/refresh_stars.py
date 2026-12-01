@@ -18,7 +18,7 @@ REQUEST_DELAY_SECONDS = 15
 ACCOUNT_ID = "207379"  # deniskrumko also owns the private leaderboard.
 YEAR_URL = "https://github.com/deniskrumko/advent-of-code/tree/main/{year}"
 PROGRESS_SECTION = re.compile(
-    r"(^# Year to year progress 📈(\r?\n)).*?(?=^# |\Z)", re.MULTILINE | re.DOTALL
+    r"(^# Year-by-year progress 📈(\r?\n)).*?(?=^# |\Z)", re.MULTILINE | re.DOTALL
 )
 YEAR_ROW = re.compile(r"^- \[(\d{4})\]\([^\r\n]+\) (⭐+)\r?$", re.MULTILINE)
 
@@ -55,7 +55,7 @@ def update_readme(readme: Path, fetched: dict[int, int], *, all_years: bool) -> 
     original = readme.read_bytes().decode("utf-8")
     section = PROGRESS_SECTION.search(original)
     if section is None:
-        raise SystemExit("README.md: missing Year to year progress section")
+        raise SystemExit("README.md: missing Year-by-year progress section")
 
     stars_by_year = fetched.copy()
     if not all_years:
@@ -69,7 +69,7 @@ def update_readme(readme: Path, fetched: dict[int, int], *, all_years: bool) -> 
             lines.append(f"- [{year}]({YEAR_URL.format(year=year)}) {'⭐' * stars}")
     if lines:
         lines.append("")
-    lines.extend(["This section is managed by `make refresh-stars`", "", ""])
+    lines.extend(["Run `make refresh-stars` to update this section.", "", ""])
     heading, newline = section.groups()
     updated = original[: section.start()] + heading + newline + newline.join(lines)
     updated += original[section.end() :]

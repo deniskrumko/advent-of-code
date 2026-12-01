@@ -22,7 +22,7 @@ commit-and-push: check
 	@echo "👀  Modified files:"
 	@git status -s
 	@git add .
-	@git commit -m "$(CURRENT_DAY)"
+	@git commit -m "$(CURRENT_DAY)" -q
 	@echo "✅  Created commit $(CURRENT_DAY)"
 	@gitleaks git --no-banner --log-level error
 	@echo "✅  Checked for secrets"

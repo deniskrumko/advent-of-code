@@ -2,12 +2,7 @@ CURRENT_DAY = 2026/day_01
 
 YEAR ?= CURRENT
 
-.PHONY: deps fmt lint check new run tests all-tests refresh-stars
-
-commit_and_push: check
-	git add .
-	git commit -m "$(CURRENT_DAY)"
-	git push origin main
+.PHONY: deps fmt lint check new run tests all-tests refresh-stars commit-and-push
 
 # Create directory for new day solution
 new:
@@ -20,6 +15,14 @@ run:
 # Run tests for current day
 tests:
 	@uv run --locked pytest $(CURRENT_DAY)
+
+# Make a commit with the current day and push to the main branch
+commit-and-push: check
+	git status -s
+	git add .
+	git commit -m "$(CURRENT_DAY)"
+	gitleaks git -v
+	git push origin main
 
 # ==================================================================
 

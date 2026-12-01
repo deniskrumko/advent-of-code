@@ -1,8 +1,12 @@
-CURRENT_DAY = 2024/day_09
+CURRENT_DAY = 2026/day_01
 
 YEAR ?= CURRENT
 
 .PHONY: deps lint new run tests all-tests refresh-stars
+
+commit:
+	git add .
+	git commit -m "$(CURRENT_DAY)"
 
 # Create directory for new day solution
 new:

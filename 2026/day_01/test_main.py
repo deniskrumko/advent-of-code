@@ -40,19 +40,16 @@ def file_input_data():
 
 
 def test_function_1():
-    assert function_1(input_data)
+    assert function_1(input_data) == 186276
 
 
-@pytest.mark.skip("Not ready")
 def test_function_1_from_file(file_input_data):
-    assert function_1(file_input_data)
+    assert function_1(file_input_data) == 289762200
 
 
-@pytest.mark.skip("Not ready")
 def test_function_2():
-    assert function_2(input_data)
+    assert function_2(input_data) == 193050
 
 
-@pytest.mark.skip("Not ready")
 def test_function_2_from_file(file_input_data):
-    assert function_2(file_input_data)
+    assert function_2(file_input_data) == 67156852

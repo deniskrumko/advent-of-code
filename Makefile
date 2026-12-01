@@ -4,9 +4,10 @@ YEAR ?= CURRENT
 
 .PHONY: deps lint new run tests all-tests refresh-stars
 
-commit:
+commit_and_push:
 	git add .
 	git commit -m "$(CURRENT_DAY)"
+	git push origin main
 
 # Create directory for new day solution
 new:

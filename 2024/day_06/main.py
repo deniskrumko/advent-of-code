@@ -144,7 +144,7 @@ class Puzzle:
         return len(self.data[0])
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     puzzle = Puzzle(data)
     guard = puzzle.find_guard()
@@ -155,7 +155,7 @@ def function_1(data: str) -> bool:
     return len(guard.walked)
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2).
 
     Not optimal solution. Anyway...

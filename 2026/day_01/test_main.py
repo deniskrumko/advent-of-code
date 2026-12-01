@@ -31,7 +31,7 @@ input_data = """
 
 
 @pytest.fixture
-def file_input_data():
+def file_input_data() -> str:
     with open(INPUT_FILE, "r") as f:
         return f.read()
 
@@ -39,17 +39,17 @@ def file_input_data():
 # TESTS
 
 
-def test_function_1():
+def test_function_1() -> None:
     assert function_1(input_data) == 186276
 
 
-def test_function_1_from_file(file_input_data):
+def test_function_1_from_file(file_input_data: str) -> None:
     assert function_1(file_input_data) == 289762200
 
 
-def test_function_2():
+def test_function_2() -> None:
     assert function_2(input_data) == 193050
 
 
-def test_function_2_from_file(file_input_data):
+def test_function_2_from_file(file_input_data: str) -> None:
     assert function_2(file_input_data) == 67156852

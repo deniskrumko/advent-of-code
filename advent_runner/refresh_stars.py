@@ -103,17 +103,17 @@ def main() -> None:
         raise SystemExit("Set AOC_SESSION=<session cookie value> in .env")
 
     fetched = {}
-    print("Fetching Advent of Code stars…", flush=True)  # noqa: T201
+    print("Fetching Advent of Code stars…", flush=True)
     for index, year in enumerate(years):
         if index:
             time.sleep(REQUEST_DELAY_SECONDS)
         stars = fetch_stars(year, session)
         fetched[year] = stars
         unit = "star" if stars == 1 else "stars"
-        print(f"[{index + 1}/{len(years)}] {year}: {stars} {unit}", flush=True)  # noqa: T201
+        print(f"[{index + 1}/{len(years)}] {year}: {stars} {unit}", flush=True)
 
     updated = update_readme(README, fetched, all_years=selection == "ALL")
-    print("README.md updated." if updated else "README.md is already up to date.")  # noqa: T201
+    print("README.md updated." if updated else "README.md is already up to date.")
 
 
 if __name__ == "__main__":

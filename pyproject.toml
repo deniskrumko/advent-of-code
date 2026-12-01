@@ -64,12 +64,14 @@ ignore = [
     "F405", # may be undefined, or defined from star imports
     "B904",
     "ANN401",
+    "T201", # puzzle scripts print their results
 ]
 
 [tool.ruff.lint.per-file-ignores]
 "*/__init__.py" = ["F401"] # unused imports
-"scripts/*" = ["T201"] # prints
 "tests/*" = ["ANN"] # types
+# Older solutions and side quests predate mandatory annotations.
+"{2017,2018,2019,2020,2021,2022,2023,2024,advent_side_quests}/**/*.py" = ["ANN00", "ANN20"]
 
 [tool.ruff.lint.flake8-annotations]
 mypy-init-return = true

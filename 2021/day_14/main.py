@@ -24,7 +24,7 @@ def parse_data(data: list) -> tuple[dict, dict]:
     return template, rules
 
 
-def polymerization_step(template: str, rules: dict) -> None:
+def polymerization_step(template: dict, rules: dict) -> None:
     produced_elements = defaultdict(int)
     for pair, count in template.items():
         for new_pair in (pair[0] + rules[pair], rules[pair] + pair[1]):

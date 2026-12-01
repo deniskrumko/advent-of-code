@@ -44,6 +44,10 @@ def get_life_support_rating_parameter(data: list, func: Callable, parity: int) -
         if len(passed) == 1:
             return passed[0]
 
+    if initial:
+        return initial[0]
+    raise ValueError("No matching diagnostic reading")
+
 
 def get_life_support_rating(data: list) -> int:
     """Get life support rating."""

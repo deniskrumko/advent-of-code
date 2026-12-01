@@ -51,7 +51,7 @@ def parse_data(data: str) -> list[Puzzle]:
     ]
 
 
-def function_1(data: str, smudge_fix: bool = False) -> bool:
+def function_1(data: str, smudge_fix: bool = False) -> int:
     """Get result for puzzle (part 1)."""
     puzzles = parse_data(data)
     return sum(
@@ -59,7 +59,7 @@ def function_1(data: str, smudge_fix: bool = False) -> bool:
     )
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     return function_1(data, smudge_fix=True)
 

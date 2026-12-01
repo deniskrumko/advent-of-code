@@ -7,10 +7,6 @@ class IntCodeComputer:
     optcodes = {
         1: operator.add,
         2: operator.mul,
-        3: "input",
-        4: "output",
-        5: True,  # jump-if-true
-        6: False,  # jump-if-false
         7: operator.lt,
         8: operator.eq,
     }
@@ -23,7 +19,7 @@ class IntCodeComputer:
         self.printed_value = None
         self.debug = debug
 
-    def run(self) -> str:
+    def run(self) -> int | None:
         """Mighty intcode computer."""
         self.pos, self.optcode = 0, 0
 
@@ -33,12 +29,11 @@ class IntCodeComputer:
                 break
 
             self.modes, optcode = cursor[:3], int(cursor[3:5])
-            operation = self.optcodes.get(optcode)
 
             if optcode in (1, 2):  # Add/Multiply
                 a = self.get_parameter(shift=1)
                 b = self.get_parameter(shift=2)
-                self.write_value(shift=3, value=operation(a, b))
+                self.write_value(shift=3, value=self.optcodes[optcode](a, b))
                 self.pos += 4
             elif optcode == 3:  # Input
                 self.write_value(shift=1, value=self.inputs.pop())
@@ -49,14 +44,14 @@ class IntCodeComputer:
             elif optcode in (5, 6):  # Jump
                 a = self.get_parameter(shift=1)
                 b = self.get_parameter(shift=2)
-                if (a != 0) is operation:
+                if (a != 0) == (optcode == 5):
                     self.pos = b
                 else:
                     self.pos += 3
             elif optcode in (7, 8):  # Less or equal
                 a = self.get_parameter(shift=1)
                 b = self.get_parameter(shift=2)
-                self.write_value(shift=3, value=(1 if operation(a, b) else 0))
+                self.write_value(shift=3, value=int(self.optcodes[optcode](a, b)))
                 self.pos += 4
             else:
                 raise ValueError(f"Invalid optcode in {cursor}")
@@ -64,7 +59,7 @@ class IntCodeComputer:
         self.evaluated = ",".join(self.intcode)
         return self.printed_value
 
-    def get_parameter(self, shift: int):
+    def get_parameter(self, shift: int) -> int:
         """Get parameter value."""
         mode = self.modes[-shift]
         value = self.intcode[self.pos + shift]

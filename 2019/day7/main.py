@@ -1,5 +1,6 @@
 import itertools
 import operator
+from collections.abc import Sequence
 
 
 class IntCodeComputer:
@@ -8,10 +9,6 @@ class IntCodeComputer:
     optcodes = {
         1: operator.add,
         2: operator.mul,
-        3: "input",
-        4: "output",
-        5: True,  # jump-if-true
-        6: False,  # jump-if-false
         7: operator.lt,
         8: operator.eq,
     }
@@ -30,7 +27,7 @@ class IntCodeComputer:
     def __repr__(self):
         return f"<IntCodeComputer: inputs={self.inputs} pos={self.pos}>"
 
-    def run(self) -> str:
+    def run(self) -> int | None:
         """Mighty intcode computer."""
         while True:
             cursor = self.intcode[self.pos].zfill(5)
@@ -39,12 +36,11 @@ class IntCodeComputer:
                 break
 
             self.modes, optcode = cursor[:3], int(cursor[3:5])
-            operation = self.optcodes.get(optcode)
 
             if optcode in (1, 2):  # Add/Multiply
                 a = self.get_parameter(shift=1)
                 b = self.get_parameter(shift=2)
-                self.write_value(shift=3, value=operation(a, b))
+                self.write_value(shift=3, value=self.optcodes[optcode](a, b))
                 self.pos += 4
             elif optcode == 3:  # Input
                 self.write_value(shift=1, value=self.inputs.pop())
@@ -57,14 +53,14 @@ class IntCodeComputer:
             elif optcode in (5, 6):  # Jump
                 a = self.get_parameter(shift=1)
                 b = self.get_parameter(shift=2)
-                if (a != 0) is operation:
+                if (a != 0) == (optcode == 5):
                     self.pos = b
                 else:
                     self.pos += 3
             elif optcode in (7, 8):  # Less or equal
                 a = self.get_parameter(shift=1)
                 b = self.get_parameter(shift=2)
-                self.write_value(shift=3, value=(1 if operation(a, b) else 0))
+                self.write_value(shift=3, value=int(self.optcodes[optcode](a, b)))
                 self.pos += 4
             else:
                 raise ValueError(f"Invalid optcode in {cursor}")
@@ -72,7 +68,7 @@ class IntCodeComputer:
         self.evaluated = ",".join(self.intcode)
         return self.printed_value
 
-    def get_parameter(self, shift: int):
+    def get_parameter(self, shift: int) -> int:
         """Get parameter value."""
         mode = self.modes[-shift]
         value = self.intcode[self.pos + shift]
@@ -94,11 +90,14 @@ class AmplificationCircuit:
         """Initialize class instance."""
         self.intcode: str = intcode
 
-    def get_intcode_result(self, sequence: list) -> int:
+    def get_intcode_result(self, sequence: Sequence[int]) -> int:
         """Get ``IntCodeComputer`` result."""
         result = 0
         for i in sequence:
-            result = IntCodeComputer(self.intcode, inputs=[result, i]).run()
+            output = IntCodeComputer(self.intcode, inputs=[result, i]).run()
+            if output is None:
+                raise ValueError("Amplifier produced no output")
+            result = output
 
         return result
 
@@ -107,7 +106,7 @@ class AmplificationCircuit:
         amplifiers_range = range(0, 5)
         return max(self.get_intcode_result(seq) for seq in itertools.permutations(amplifiers_range))
 
-    def get_loop_result(self, sequence: list) -> int:
+    def get_loop_result(self, sequence: Sequence[int]) -> int:
         """Get looped signal from intcode computers."""
         result = 0
         index = 0
@@ -127,7 +126,10 @@ class AmplificationCircuit:
                 )
                 computers[shift] = computer
 
-            result = computer.run()
+            output = computer.run()
+            if output is None:
+                raise ValueError("Amplifier produced no output")
+            result = output
             index += 1
 
             if shift == 4 and computer.halted:

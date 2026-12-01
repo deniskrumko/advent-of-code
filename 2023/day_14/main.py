@@ -1,7 +1,10 @@
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import cast
 
 import pandas as pd
+from pandas.util import hash_pandas_object
 
 INPUT_FILE = Path(__file__).parent / "input.txt"
 ROCK, GROUND, WALL = "O", ".", "#"
@@ -38,6 +41,8 @@ class Puzzle:
 
     def _cycle_tilt(self, cycles: int, df: pd.DataFrame) -> pd.DataFrame:
         """Perform cycle of tilts to dataframe N times."""
+        # pandas.util exposes this public function through a dynamic module attribute.
+        hash_frame = cast(Callable[[pd.DataFrame], pd.Series], hash_pandas_object)
         df_history = {}
         cycles_history = {}
         inverted_cycles_history = {}
@@ -46,7 +51,7 @@ class Puzzle:
                 df = self._tilt(df)
                 df = self._rotate(df)
 
-            df_hash = sum(pd.util.hash_pandas_object(df))
+            df_hash = sum(hash_frame(df))
             if df_hash in df_history:
                 left_boundary = cycles_history[df_hash]
                 ex_stage = left_boundary + (cycles - left_boundary) % (i - left_boundary) - 1
@@ -76,12 +81,12 @@ class Puzzle:
         return df
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     return Puzzle(data).tilt_north().load
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     return Puzzle(data).cycle_tilt(1000000000).load
 

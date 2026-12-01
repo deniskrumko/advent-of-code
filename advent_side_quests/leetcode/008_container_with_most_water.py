@@ -10101,28 +10101,18 @@ def find_max_are_new_approach(array):
     prices = [(x * (i + 1), i) for i, x in enumerate(array)]
     sorted_prices = sorted(prices, key=lambda x: -x[0])
 
-    max_area = None
-    left, right = None, None
-    prev_pos = None
-    for i in range(lenarr):
-        cur_pos = sorted_prices[i][1]
-        if prev_pos is None:
-            prev_pos = cur_pos
-        else:
-            if max_area is None:
-                left = prev_pos if prev_pos <= cur_pos else cur_pos
-                right = prev_pos if prev_pos > cur_pos else cur_pos
+    if lenarr < 2:
+        return None
 
-            if cur_pos > left:
-                compare = (left, cur_pos)
-            else:
-                compare = (right, cur_pos)
+    left, right = sorted((sorted_prices[0][1], sorted_prices[1][1]))
+    max_area = min(array[left], array[right]) * (right - left)
 
-            val_a, val_b = array[compare[0]], array[compare[1]]
-            area = min(val_a, val_b) * abs(compare[0] - compare[1])
-            if max_area is None or area >= max_area:
-                max_area = area
-                left, right = sorted(compare)
+    for _, cur_pos in sorted_prices[2:]:
+        other_pos = left if cur_pos > left else right
+        area = min(array[other_pos], array[cur_pos]) * abs(other_pos - cur_pos)
+        if area >= max_area:
+            max_area = area
+            left, right = sorted((other_pos, cur_pos))
 
     return max_area
 

@@ -71,20 +71,18 @@ class Range:
         )
 
 
-def parse_data(data: str) -> tuple[list[int], list[list]]:
+def parse_data(data: str) -> tuple[list[int], list[list[MapLine]]]:
     """Parse string data to seeds and maps."""
-    seeds, sections = None, []
-    for section in data.split("\n\n"):
-        if seeds is None:
-            seeds = [int(v) for v in section.split(":")[1].split()]
-        else:
-            section_map = [MapLine(line) for line in section.splitlines()[1:]]
-            sections.append(section_map)
+    seeds_section, *mapping_sections = data.split("\n\n")
+    seeds = [int(value) for value in seeds_section.split(":")[1].split()]
+    sections = [
+        [MapLine(line) for line in section.splitlines()[1:]] for section in mapping_sections
+    ]
 
     return seeds, sections
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> float:
     """Get result for puzzle (part 1)."""
     seeds, maps = parse_data(data)
     min_location = float("+inf")
@@ -99,7 +97,7 @@ def function_1(data: str) -> bool:
     return min_location
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> float:
     """Get result for puzzle (part 2)."""
     seeds, maps = parse_data(data)
     min_location = float("+inf")

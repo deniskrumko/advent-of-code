@@ -33,11 +33,11 @@ class Solution:
         for i in range(m + n):
             left = nums1[ai] if ai < m else None
             right = nums2[bi] if bi < n else None
-            if left is None or (right is not None and right < left):
+            if right is not None and (left is None or right < left):
                 result[i] = right
                 bi += 1
             else:
-                result[i] = left
+                result[i] = nums1[ai]
                 ai += 1
 
         nums1[:] = result

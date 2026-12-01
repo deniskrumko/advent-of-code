@@ -63,13 +63,13 @@ def parse_data(data: str):
     return numbers, symbols
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     numbers, symbols = parse_data(data)
     return sum(int(n.value) for n in numbers if any(n.is_adjacent(s) for s in symbols))
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     numbers, symbols = parse_data(data)
     return sum(s.is_gear(numbers) for s in symbols)

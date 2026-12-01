@@ -20,7 +20,7 @@ CHAR_GENERATOR = get_char_generator(size=CHAR_SIZE)
 BORDER = "X" * CHAR_SIZE
 
 
-def get_adjacent_points(data: list, i: int, j: int) -> Iterator[tuple[int]]:
+def get_adjacent_points(data: list, i: int, j: int) -> Iterator[tuple[int, int]]:
     """Get coordinates of adjacent points."""
     max_x = len(data)
     max_y = len(data[0])
@@ -61,7 +61,7 @@ def mark_basin_point(
     basins_map: list,
     i: int,
     j: int,
-    basin_char: str = None,
+    basin_char: str | None = None,
 ):
     """Mark basin point with X or unique pair of characters."""
     point = basins_map[i][j]

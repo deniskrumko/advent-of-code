@@ -14,6 +14,9 @@ class Solution1:
     Memory:
     """
 
+    def removeDuplicates(self, nums: list[int]) -> int:
+        raise NotImplementedError
+
 
 # class Solution2:
 #     """In-place solution. Better algoritmically.

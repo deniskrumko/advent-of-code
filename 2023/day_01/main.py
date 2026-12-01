@@ -1,17 +1,20 @@
+from collections.abc import Sequence
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).parent / "input.txt"
 DIGITS_LIST = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
 
 
-def get_border_int(line: str, replacement: list | None = None) -> int:
+def get_border_int(line: str, replacement: Sequence[str] | None = None) -> int:
     """Get integer from first and last digit in string."""
     first = get_first_digit(line, replacement)
     last = get_first_digit(line, replacement, reversed=True)
     return int(first + last)
 
 
-def get_first_digit(line: str, replacement: list | None = None, reversed: bool = False) -> str:
+def get_first_digit(
+    line: str, replacement: Sequence[str] | None = None, reversed: bool = False
+) -> str:
     """Get first occurence of digit in string."""
     buffer = ""
     for char in line if not reversed else line[::-1]:
@@ -27,12 +30,12 @@ def get_first_digit(line: str, replacement: list | None = None, reversed: bool =
     raise ValueError(f"No digit found in string: {line}")
 
 
-def function_1(data: str, replacement: list | None = None) -> bool:
+def function_1(data: str, replacement: Sequence[str] | None = None) -> int:
     """Get result for puzzle (part 1)."""
     return sum(get_border_int(line, replacement) for line in data.splitlines())
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     return function_1(data, DIGITS_LIST)
 

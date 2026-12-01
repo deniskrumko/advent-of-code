@@ -2,9 +2,9 @@ CURRENT_DAY = 2026/day_01
 
 YEAR ?= CURRENT
 
-.PHONY: deps lint new run tests all-tests refresh-stars
+.PHONY: deps fmt lint check new run tests all-tests refresh-stars
 
-commit_and_push:
+commit_and_push: check
 	git add .
 	git commit -m "$(CURRENT_DAY)"
 	git push origin main
@@ -37,7 +37,6 @@ fmt:
 lint:
 	@uv run --locked ruff format -q --check . || (echo "🔥  Код неотформатирован: make fmt" && exit 1)
 	@uv run --locked ruff check -q .
-	@uv run --locked flake8 --config=flake8.ini src --select=WPS
 	@uv run --locked ty check -q .
 	@echo "✅  Linting complete"
 

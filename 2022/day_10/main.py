@@ -4,11 +4,11 @@ INPUT_FILE = Path(__file__).parent / "input.txt"
 LINE = 40
 
 
-def draw_data(data: str, display: bool = False) -> bool:
+def draw_data(data: str, display: bool = False) -> tuple[int, str]:
     """Draw input data and calculate signal strength."""
     state = 0  # 0 - do nothing, 1 - addx, 2 - add accumulator
     X = 1
-    acc = None
+    acc = 0
     strength = 0
     output = ""
 

@@ -1,4 +1,5 @@
 import time
+from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import wraps
 from itertools import product
@@ -27,7 +28,7 @@ def timer(func: Callable) -> Callable:
 @dataclass
 class Equation:
     result: int
-    values: tuple[int]
+    values: tuple[int, ...]
 
     @classmethod
     def from_str(cls, line: str) -> "Equation":
@@ -38,7 +39,7 @@ class Equation:
             values=tuple(int(v) for v in values.split()),
         )
 
-    def is_possible(self, allowed_operators: list[str]) -> int:
+    def is_possible(self, allowed_operators: Iterable[str]) -> int:
         """Check if equation is possible by allowed operators."""
         for instruction in product(allowed_operators, repeat=len(self.values) - 1):
             total = self.values[0]
@@ -61,17 +62,17 @@ class Equation:
         return 0
 
 
-def count_possible(data: str, *allowed_operators: tuple[str]) -> int:
+def count_possible(data: str, *allowed_operators: str) -> int:
     """Count all possible equations."""
     return sum(Equation.from_str(line).is_possible(allowed_operators) for line in data.splitlines())
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     return count_possible(data, ADD, MUL)
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2).
 
     Not optimal solution. Anyway...

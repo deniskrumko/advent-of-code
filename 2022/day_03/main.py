@@ -16,8 +16,8 @@ def get_common_items_in_each_rucksack(data: str) -> list[set]:
 
 def get_common_items_in_groups(data: str, group_size: int = 3) -> list[set]:
     """Find common items in groups of N."""
-    data = data.splitlines()
-    groups = [data[i : i + group_size] for i in range(0, len(data), group_size)]
+    lines = data.splitlines()
+    groups = [lines[i : i + group_size] for i in range(0, len(lines), group_size)]
     return [set.intersection(*(set(x) for x in g)) for g in groups]
 
 

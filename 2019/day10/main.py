@@ -4,7 +4,7 @@ import math
 class MonitoringStation:
     """Class for building monitoring station."""
 
-    def __init__(self, space_map: str = None):
+    def __init__(self, space_map: str):
         """Initialize class instance."""
         self._map = [[i for i in line.strip()] for line in space_map.split("\n") if line]
         self.width = len(self._map[0])

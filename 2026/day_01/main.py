@@ -10,12 +10,12 @@ def get_common(data: str) -> list[int]:
     return [int(v[0]) for v in Counter(data.splitlines()).most_common()]
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     return math.prod(get_common(data)[:3])
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     return math.prod(get_common(data)[-3:])
 

@@ -8,6 +8,11 @@ def my_binary_search(array, value, low=None, high=None):
     if low is None:
         low, high = 0, len(array) - 1
 
+    if high is None:
+        high = len(array) - 1
+    if low > high:
+        return None
+
     mid_pos = (low + high) // 2
     mid_val = array[mid_pos]
 

@@ -18,7 +18,7 @@ def get_extrapolated_value(values: list[int], left: bool = False) -> int:
     )
 
 
-def function_1(data: str, left: bool = False) -> bool:
+def function_1(data: str, left: bool = False) -> int:
     """Get result for puzzle (part 1)."""
     return sum(
         get_extrapolated_value([int(v) for v in line.split()], left=left)
@@ -26,7 +26,7 @@ def function_1(data: str, left: bool = False) -> bool:
     )
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     return function_1(data, left=True)
 

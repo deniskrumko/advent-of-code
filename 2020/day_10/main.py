@@ -5,7 +5,7 @@ from functools import reduce
 def get_differences(input_data: str) -> Counter:
     """Count differences between adapter values."""
     values = sorted([int(value) for value in input_data.strip().split("\n")], reverse=True)
-    pairs = zip([max(values) + 3] + values, values + [0])
+    pairs = zip([max(values) + 3] + values, values + [0], strict=True)
     return Counter(a - b for a, b in pairs)
 
 

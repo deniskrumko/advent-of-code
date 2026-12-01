@@ -1,3 +1,6 @@
+from collections.abc import Iterator
+
+
 class WireConnector:
     """Wire connector class."""
 
@@ -10,7 +13,7 @@ class WireConnector:
 
     def __init__(self, *routes: str):
         """Initialize class instance."""
-        self.routes: str = routes
+        self.routes = routes
         self.map: dict = {(0, 0): set()}
         self.intersections: set = set()
         self.build_routes()
@@ -51,7 +54,7 @@ class WireConnector:
             if len(self.map[cur]) > 1:
                 self.intersections.add(cur)
 
-    def walk_the_route(self, route: str) -> tuple:
+    def walk_the_route(self, route: str) -> Iterator[tuple[int, int]]:
         """Walk specified route."""
         cur = (0, 0)
 

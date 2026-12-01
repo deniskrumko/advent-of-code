@@ -8,7 +8,7 @@ INPUT_FILE = Path(__file__).parent / "input.txt"
 class Block:
     """Block class."""
 
-    values: list[str]
+    values: list[int]
     length: int  # max size of block
     capacity: int  # how filled then block (0 -> empty)
 
@@ -79,7 +79,7 @@ class Block:
 class Puzzle:
     """Puzzle class."""
 
-    def __init__(self, data: str) -> "Puzzle":
+    def __init__(self, data: str) -> None:
         """Initialize class instance."""
         self.blocks = tuple(Block.from_num(i, int(num)) for i, num in enumerate(data.strip()))
 
@@ -140,13 +140,13 @@ class Puzzle:
         return total
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     p = Puzzle(data).compact()
     return p.checksum
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     p = Puzzle(data).compact_by_full_blocks()
     return p.checksum

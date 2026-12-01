@@ -48,7 +48,7 @@ def mark_boards(board: list, win_number: int):
                 board[i][j] = "X"
 
 
-def bingo_first_winner(data: list) -> int:
+def bingo_first_winner(data: list) -> int | None:
     """Find bingo for first winner."""
     boards = build_boards(data)
     for win_number in get_winning_numbers(data):
@@ -60,7 +60,7 @@ def bingo_first_winner(data: list) -> int:
                 return get_board_score(board, win_number)
 
 
-def bingo_last_winner(data: list) -> int:
+def bingo_last_winner(data: list) -> int | None:
     """Find bingo for last winner."""
     boards = build_boards(data)
     for win_number in get_winning_numbers(data):

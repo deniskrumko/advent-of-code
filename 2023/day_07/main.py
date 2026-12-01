@@ -2,9 +2,9 @@ from collections import (
     Counter,
     defaultdict,
 )
+from collections.abc import Iterable, Iterator, Sequence
 from functools import partial
 from pathlib import Path
-from typing import Generator
 
 INPUT_FILE = Path(__file__).parent / "input.txt"
 DEFAULT_DECK = "AKQJT98765432"
@@ -48,6 +48,7 @@ def get_hand(cards: str) -> int:
     for i, h in enumerate(HANDS):
         if h(cards=cards):
             return i
+    raise ValueError(f"Unrecognized hand: {cards}")
 
 
 def get_card_power(card: str, joker: bool = False) -> int:
@@ -84,7 +85,9 @@ def joker_pretend(cards: str) -> str:
     return best_cards
 
 
-def get_cards_ranks(cards_with_bets: list[tuple], joker: bool) -> Generator[str, int, int]:
+def get_cards_ranks(
+    cards_with_bets: Iterable[Sequence[str]], joker: bool
+) -> Iterator[tuple[str, int, int]]:
     """Get iterator over cards, bets and their ranks."""
     # Find groups of cards with same hand
     hands_map = defaultdict(list)
@@ -102,17 +105,17 @@ def get_cards_ranks(cards_with_bets: list[tuple], joker: bool) -> Generator[str,
                 rank += 1
 
 
-def parse_data(data: str) -> list[list[int]]:
+def parse_data(data: str) -> list[list[str]]:
     """Parse puzzle data."""
     return [line.split() for line in data.splitlines()]
 
 
-def function_1(data: str, joker=False) -> bool:
+def function_1(data: str, joker: bool = False) -> int:
     """Get result for puzzle (part 1)."""
     return sum(bet * rank for _, bet, rank in get_cards_ranks(parse_data(data), joker=joker))
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     return function_1(data, joker=True)
 

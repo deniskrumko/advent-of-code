@@ -1,3 +1,4 @@
+from collections.abc import Iterable
 from itertools import product
 from pathlib import Path
 
@@ -9,7 +10,7 @@ def unfold_line(line: str) -> str:
     return "?".join([x] * 5) + " " + ",".join(groups.split(",") * 5)
 
 
-def replace_with(line: str, replacements: list) -> str:
+def replace_with(line: str, replacements: Iterable[str]) -> str:
     """Replace all '?' with replacements."""
     for r in replacements:
         line = line.replace("?", r, 1)
@@ -34,12 +35,12 @@ def get_arrangements(line: str) -> set[str]:
     return found
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     return sum(len(get_arrangements(line)) for line in data.splitlines())
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     return sum(len(get_arrangements(unfold_line(line))) for line in data.splitlines())
 

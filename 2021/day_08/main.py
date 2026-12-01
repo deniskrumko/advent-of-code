@@ -19,10 +19,10 @@ DIGITS_MAP = {
 INVERTED_DIGITS_MAP = {v: k for k, v in DIGITS_MAP.items()}
 
 
-def parse_line(line: str) -> tuple[list]:
+def parse_line(line: str) -> tuple[list[str], list[str]]:
     """Parse single line to two lists of input and output values."""
-    two_parts = line.split("|")
-    return tuple(part.split() for part in two_parts)
+    patterns, output = line.split("|")
+    return patterns.split(), output.split()
 
 
 def get_unique_lengths() -> set:

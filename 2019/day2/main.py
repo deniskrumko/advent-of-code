@@ -22,7 +22,7 @@ def intcode_to_str(data) -> str:
     return ",".join(str(value) for value in data)
 
 
-def intcode_computer(intcode: list) -> str:
+def intcode_computer(intcode: list[int]) -> list[int]:
     """Mighty intcode computer."""
     position, optcode = 0, 0
 

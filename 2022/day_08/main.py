@@ -38,7 +38,7 @@ def tree_is_visible(i: int, j: int, tree_map: list) -> bool:
     return any(find_visible(i, j, d, tree_map)[0] for d in DIRECTIONS)
 
 
-def scenic_score(i: int, j: int, tree_map: list) -> list:
+def scenic_score(i: int, j: int, tree_map: list) -> int:
     """Count scenic score for tre.."""
     return math.prod(find_visible(i, j, d, tree_map)[1] for d in DIRECTIONS)
 
@@ -50,13 +50,13 @@ def walk_map(tree_map: list) -> Iterator[tuple]:
             yield i, j
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     tree_map = data.splitlines()
     return sum(tree_is_visible(i, j, tree_map) for i, j in walk_map(tree_map))
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     tree_map = data.splitlines()
     return max(scenic_score(i, j, tree_map) for i, j in walk_map(tree_map))

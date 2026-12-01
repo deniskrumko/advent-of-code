@@ -76,7 +76,7 @@ class Maze:
             if result := self._step(beam):
                 queue.extend(result)
 
-    def _step(self, beam: Beam) -> [Beam]:
+    def _step(self, beam: Beam) -> list[Beam] | None:
         """Make single step by beam."""
         next_point = beam.next_point
         new_beam = Beam(next_point, beam.direction)
@@ -139,14 +139,14 @@ class Maze:
             yield Beam(Point(max_x, y), UP)
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     maze = Maze(data)
     maze.walk()
     return maze.energized_count
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     maze = Maze(data)
     return maze.find_most_energized()

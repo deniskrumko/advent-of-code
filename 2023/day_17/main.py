@@ -60,7 +60,7 @@ class Walker:
 
     @property
     def steps(self) -> list[Direction]:
-        return self.get_n_last_directions(len(self.trail))
+        return self.get_n_last_directions(len(self.trail)) or []
 
     def get_n_last_directions(self, n: int) -> list[Direction] | None:
         if len(self.trail) < n:
@@ -180,7 +180,7 @@ class Maze:
         return (p.x < 0 or p.x >= len(self._data)) or (p.y < 0 or p.y >= len(self._data[0]))
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     maze = Maze(data)
     return maze.walk()

@@ -1,7 +1,7 @@
 from collections import deque
 
 
-def breadth_first_search(graph, start, condition) -> str:
+def breadth_first_search(graph, start, condition) -> str | None:
     # Put initial nodes to queue
     queue = deque(graph[start])
 

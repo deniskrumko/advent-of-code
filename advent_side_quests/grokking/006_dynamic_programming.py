@@ -26,7 +26,7 @@ def solve_thief_problem(values: dict, max_bag_size: int) -> tuple[int, list[str]
         raise ValueError(f"Max bag size can not be divided by step size ({step_size})")
 
     df = pd.DataFrame(
-        index=values,
+        index=list(values),
         columns=np.arange(step_size, max_bag_size + step_size, step_size),
         dtype=object,
     )
@@ -244,9 +244,9 @@ def levenshtein_distance(str_a, str_b) -> int:
 
     # Algorithm requires only current and previous lines in memory
     len_a, len_b = len(str_a), len(str_b)
-    cur_line = range(len_a + 1)
+    cur_line = list(range(len_a + 1))
     for i in range(1, len_b + 1):
-        prev_line, cur_line = cur_line, [i] + [None] * len_a
+        prev_line, cur_line = cur_line, [i] + [0] * len_a
         for j in range(1, len_a + 1):
             a, b = str_a[j - 1], str_b[i - 1]
             cur_line[j] = min(cur_line[j - 1] + 1, prev_line[j] + 1, prev_line[j - 1] + int(a != b))

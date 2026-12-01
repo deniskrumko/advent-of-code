@@ -75,8 +75,12 @@ class Matrix:
                 to = move.to
                 break
 
+        if to is None:
+            raise ValueError(f"Pipe {cur_value} has no exit for {prev_move}")
         new_point = cur_point + to
         new_val = self.get_value(new_point)
+        if new_val is None:
+            raise ValueError(f"Pipe exits the matrix at {new_point}")
         return new_point, new_val, to
 
 
@@ -191,14 +195,14 @@ def switch_status(status: int) -> int:
     return (status + 1) % 2
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     matrix = parse_data(data)
     walked = get_walked(matrix)[0]
     return int(len(walked) / 2)
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     matrix = parse_data(data)
     walked, start_point, second_point, last_point = get_walked(matrix)

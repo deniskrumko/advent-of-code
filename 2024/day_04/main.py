@@ -101,12 +101,12 @@ class Puzzle:
         return self.data[point.x][point.y]
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     return Puzzle(data).count_words()
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     return Puzzle(data).count_crosses()
 

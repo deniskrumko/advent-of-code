@@ -17,7 +17,7 @@ def hasher(line: str) -> int:
     return cur_val
 
 
-def handle_lenses_in_boxes(instructions: list[str]) -> dict[dict[str, int]]:
+def handle_lenses_in_boxes(instructions: list[str]) -> dict[int, OrderedDict[str, int]]:
     """Add/remove lenses from boxes using instructions list."""
     boxes = defaultdict(OrderedDict)
 
@@ -42,7 +42,7 @@ def handle_lenses_in_boxes(instructions: list[str]) -> dict[dict[str, int]]:
     return boxes
 
 
-def get_focal_power(boxes: dict[dict[str, int]]) -> int:
+def get_focal_power(boxes: dict[int, OrderedDict[str, int]]) -> int:
     """Calculate focal power of lenses in boxes."""
     return sum(
         (box_index + 1) * (lens_index + 1) * value[1]
@@ -56,7 +56,7 @@ def function_1(data: str) -> int:
     return sum(hasher(part) for part in data.strip().split(","))
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     boxes = handle_lenses_in_boxes(data.strip().split(","))
     return get_focal_power(boxes)

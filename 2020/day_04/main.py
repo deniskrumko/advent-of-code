@@ -15,7 +15,7 @@ def validator(func):
 
 
 @validator
-def int_validator(value: str = None, min: int = None, max: int = None):
+def int_validator(value: str, min: int | None = None, max: int | None = None):
     """Validate that value is integer between min and max."""
     assert (min or 0) <= int(value) <= (max or float("inf"))
 
@@ -29,19 +29,19 @@ def height_validator(value: str):
 
 
 @validator
-def regexp_validator(value: str = None, regexp: str = None):
+def regexp_validator(value: str, regexp: str):
     """Validate that string matches pattern."""
     assert re.match(regexp, value)
 
 
 @validator
-def one_of_validator(value: str = None, choices: list = None):
+def one_of_validator(value: str, choices: list[str]):
     """Validate that value is one of choices."""
     assert value in choices
 
 
 @validator
-def length_validator(value: str = None, length: int = None):
+def length_validator(value: str, length: int):
     """Validate string length."""
     assert len(value) == length
 
@@ -74,7 +74,7 @@ def strict_fields_validator(passport: dict) -> bool:
     """Validate passport by field values."""
     try:
         for key, value in passport.items():
-            validators: list = FIELD_VALIDATORS.get(key)
+            validators = FIELD_VALIDATORS.get(key)
             if validators:
                 if not isinstance(validators, list):
                     validators = [validators]

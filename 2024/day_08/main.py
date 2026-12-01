@@ -95,7 +95,7 @@ def function_1(data: str) -> int:
     return Puzzle(data).find_antinodes(max_distance=1, self_count=False)
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     return Puzzle(data).find_antinodes(max_distance=sys.maxsize, self_count=True)
 

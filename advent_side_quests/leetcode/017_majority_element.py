@@ -27,7 +27,7 @@ class Solution2:
     Memory 18.03 MB. Beats 35.77% of users with Python3
     """
 
-    def majorityElement(self, nums: List[int]) -> int:
+    def majorityElement(self, nums: List[int]) -> int | None:
         counts = defaultdict(int)
         maj = len(nums) / 2
         for n in nums:
@@ -42,7 +42,7 @@ class Solution3:
     Memory 18.03 MB. Beats 35.77% of users with Python3
     """
 
-    def majorityElement(self, nums: List[int]) -> int:
+    def majorityElement(self, nums: List[int]) -> int | None:
         maj = len(nums) / 2
         for num, count in Counter(nums).items():
             if count > maj:

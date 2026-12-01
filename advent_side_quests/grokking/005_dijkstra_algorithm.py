@@ -30,7 +30,7 @@ class Edge:
     cost: int
 
 
-def dijkstra_algorithm(start: Vertex, end: Vertex, vertexes: list[Vertex]) -> int:
+def dijkstra_algorithm(start: Vertex, end: Vertex, vertexes: list[Vertex]) -> float:
     """Dijkstra algorithm with only best cost."""
     # Start element shouldn't be checked
     unchecked = set(vertexes)
@@ -61,7 +61,7 @@ def dijkstra_algorithm_with_path(
     start: Vertex,
     end: Vertex,
     vertexes: list[Vertex],
-) -> tuple[str, int]:
+) -> tuple[str, float]:
     """Dijkstra algorithm with both best path and best cost."""
     # Start element shouldn't be checked
     unchecked = set(vertexes)

@@ -17,7 +17,10 @@ D             500
 M             1000
 """
 
-symbol_to_value_map = dict(line.split() for line in symbol_to_value.strip().splitlines()[1:])
+symbol_to_value_map = {
+    symbol: value
+    for symbol, value in (line.split() for line in symbol_to_value.strip().splitlines()[1:])
+}
 value_to_symbol_map = {int(v): k for k, v in symbol_to_value_map.items()}
 
 

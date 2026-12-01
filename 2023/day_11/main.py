@@ -24,26 +24,26 @@ def is_empty_horizontal(data, x) -> bool:
 
 def get_galaxies(data: str, expansion_size: int = 2) -> list[Point]:
     """Get list of galaxies from data."""
-    data = [[v for v in line] for line in data.splitlines()]
+    grid = data.splitlines()
     galaxies = []
 
     @lru_cache(maxsize=None)
     def is_empty_vertical_cached(y) -> bool:
-        return is_empty_vertical(data, y)
+        return is_empty_vertical(grid, y)
 
     x_shift = 0
-    for x in range(len(data)):
-        if is_empty_horizontal(data, x):
+    for x in range(len(grid)):
+        if is_empty_horizontal(grid, x):
             x_shift += expansion_size - 1
             continue
 
         y_shift = 0
-        for y in range(len(data[0])):
+        for y in range(len(grid[0])):
             if is_empty_vertical_cached(y):
                 y_shift += expansion_size - 1
                 continue
 
-            if data[x][y] == "#":
+            if grid[x][y] == "#":
                 galaxies.append(Point(x + x_shift, y + y_shift))
     return galaxies
 
@@ -53,13 +53,13 @@ def get_distance(galaxy_a: Point, galaxy_b: Point) -> int:
     return abs(galaxy_a.x - galaxy_b.x) + abs(galaxy_a.y - galaxy_b.y)
 
 
-def function_1(data: str, expansion_size: int = 2) -> bool:
+def function_1(data: str, expansion_size: int = 2) -> int:
     """Get result for puzzle (part 1)."""
     galaxies = get_galaxies(data, expansion_size)
     return sum(get_distance(galaxy_a, galaxy_b) for galaxy_a, galaxy_b in combinations(galaxies, 2))
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     return function_1(data, expansion_size=1_000_000)
 

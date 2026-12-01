@@ -2,7 +2,7 @@ from copy import deepcopy
 from typing import Iterator
 
 
-def get_adjacent_points(data: list, i: int, j: int) -> Iterator[tuple[int]]:
+def get_adjacent_points(data: list, i: int, j: int) -> Iterator[tuple[int, int]]:
     """Get coordinates of adjacent points (including diagonals)."""
     max_x = len(data)
     max_y = len(data[0])

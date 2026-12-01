@@ -51,12 +51,12 @@ def make_valid_line(data: str, enabled: bool = True) -> str:
         return make_valid_line(right, enabled=True)
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     return sum(MulList.from_str(line).total for line in data.splitlines())
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     return function_1(data=make_valid_line(data))
 

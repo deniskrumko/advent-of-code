@@ -32,14 +32,14 @@ class Game:
         return math.prod(cube_maxes.values())
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     return sum(
         i if Game(line).is_possible else 0 for i, line in enumerate(data.splitlines(), start=1)
     )
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     return sum(Game(line).power for line in data.splitlines())
 

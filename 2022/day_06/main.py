@@ -3,7 +3,7 @@ from pathlib import Path
 INPUT_FILE = Path(__file__).parent / "input.txt"
 
 
-def get_first_unique_packet(data: str, window: int = 4) -> int:
+def get_first_unique_packet(data: str, window: int = 4) -> int | None:
     """Find index of unique packet for window size."""
     for i in range(len(data)):
         if len(set(data[i : i + window])) == window:

@@ -7,17 +7,19 @@ INPUT_FILE = Path(__file__).parent / "input.txt"
 
 def count_winning_numbers(line: str) -> int:
     """Counts how much of numbers in line have won."""
-    m = re.match(r"^Card\s+\d+: (?P<win>[\d\s]+) \| (?P<have>[\d\s]+)$", line).groupdict()
+    m = re.match(r"^Card\s+\d+: (?P<win>[\d\s]+) \| (?P<have>[\d\s]+)$", line)
+    if m is None:
+        raise ValueError(f"Invalid scratchcard: {line}")
     make_set = lambda key: set(int(v) for v in m[key].split())  # noqa (it's bad, sorry)
     return len(make_set("win") & make_set("have"))
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     return sum(int(pow(2, count_winning_numbers(line) - 1)) for line in data.splitlines())
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     cards_dict = defaultdict(lambda: 1)  # counts copies of each card
     for i, line in enumerate(data.splitlines(), 1):

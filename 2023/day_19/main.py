@@ -23,6 +23,8 @@ class Cond:
         """Initialize class instance."""
         if ":" in cond_str:
             match = re.match(r"^(?P<param>\w+)(?P<oper>.)(?P<num>\d+):(?P<dest>.+)$", cond_str)
+            if match is None:
+                raise ValueError(f"Invalid workflow condition: {cond_str}")
             self.param = match["param"]
             self.oper = match["oper"]
             self.num = int(match["num"])
@@ -51,7 +53,9 @@ class Cond:
 class Rule:
     def __init__(self, rule_str: str):
         """Initialize class instance."""
-        match = re.match(r"^(?P<name>.+){(?P<other>.+)}$", rule_str).groupdict()
+        match = re.match(r"^(?P<name>.+){(?P<other>.+)}$", rule_str)
+        if match is None:
+            raise ValueError(f"Invalid workflow rule: {rule_str}")
         self.name = match["name"]
         self.conditions = [Cond(part) for part in match["other"].split(",")]
 
@@ -88,7 +92,7 @@ def part_is_accepted(part, rules):
             return False
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     rules, parts = parse(data)
 

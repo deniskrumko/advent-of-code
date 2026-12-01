@@ -11,7 +11,7 @@ class ListNode:
         self.next = next_val
 
     @classmethod
-    def from_list(cls, values_list) -> "ListNode":
+    def from_list(cls, values_list) -> "ListNode | None":
         last_value = None
         for value in reversed(values_list):
             last_value = ListNode(val=value, next_val=last_value)
@@ -63,4 +63,5 @@ def test_add_two_numbers():
     l2 = ListNode.from_list([5, 6, 4])
 
     result = add_two_numbers(l1, l2)
+    assert result is not None
     assert list(result.to_list()) == [7, 0, 8]

@@ -8,16 +8,19 @@ INPUT_FILE = Path(__file__).parent / "input.txt"
 
 def parse_m(monkey):
     lines = monkey.splitlines()
+    operation = re.search(r".+new = (?P<op>.+)", lines[2])
+    if operation is None:
+        raise ValueError(f"Invalid monkey operation: {lines[2]}")
     return {
         "items": [int(i) for i in re.findall(r"\d+", lines[1])],
-        "operation": re.search(".+new = (?P<op>.+)", lines[2]).groupdict()["op"],
-        "test": int(re.search(r"\d+", lines[3]).group()),
-        "if_true": int(re.search(r"\d+", lines[4]).group()),
-        "if_false": int(re.search(r"\d+", lines[5]).group()),
+        "operation": operation["op"],
+        "test": int(re.findall(r"\d+", lines[3])[0]),
+        "if_true": int(re.findall(r"\d+", lines[4])[0]),
+        "if_false": int(re.findall(r"\d+", lines[5])[0]),
     }
 
 
-def function_1(data: str, rounds: int = 20, divide: bool = True) -> bool:
+def function_1(data: str, rounds: int = 20, divide: bool = True) -> int:
     """Get result for puzzle (part 1)."""
     monkeys = [parse_m(m) for m in data.split("\n\n")]
     stats = defaultdict(int)
@@ -42,7 +45,7 @@ def function_1(data: str, rounds: int = 20, divide: bool = True) -> bool:
     return math.prod(sorted(stats.values())[-2:])
 
 
-def function_2(data: str, rounds: int = 10000) -> bool:
+def function_2(data: str, rounds: int = 10000) -> int:
     """Get result for puzzle (part 1)."""
     monkeys = [parse_m(m) for m in data.split("\n\n")]
     stats = defaultdict(int)

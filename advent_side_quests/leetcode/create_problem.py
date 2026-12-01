@@ -31,7 +31,7 @@ def create_file(url: str) -> None:
         template = f.read()
         with open(new_file, "w") as g:
             g.write(template.replace("__PROBLEM__", url.split("description")[0]))
-        print(f"File created: {new_file}")  # noqa: T201
+        print(f"File created: {new_file}")
 
 
 if __name__ == "__main__":

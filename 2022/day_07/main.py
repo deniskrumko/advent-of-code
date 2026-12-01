@@ -31,7 +31,7 @@ def get_dir_sizes(data: str, current_dir: Path = HOMEDIR) -> dict[Path, int]:
     return dir_sizes
 
 
-def get_small_dirs_total_size(data: str, max_size: int = 100_000) -> bool:
+def get_small_dirs_total_size(data: str, max_size: int = 100_000) -> int:
     """Get result for puzzle (part 1)."""
     return sum(size for d, size in get_dir_sizes(data).items() if d != HOMEDIR and size <= max_size)
 

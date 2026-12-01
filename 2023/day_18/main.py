@@ -49,7 +49,7 @@ def dig(commands: list, new_way=False):
     start = Point(0, 0)
     p = start
     prev_dir = None
-    result = {p: None}
+    result: dict[Point, Value] = {}
     first_dir = None
     direction_name = None
 
@@ -92,9 +92,9 @@ def dig(commands: list, new_way=False):
 
     if p != start:
         raise ValueError("We did not close the loop")
-    else:
-        corner = MMM[direction_name][first_dir]
-        result[start].corner = corner
+    if direction_name is None or first_dir is None:
+        raise ValueError("Missing dig commands")
+    result[start].corner = MMM[direction_name][first_dir]
 
     return result
 
@@ -259,13 +259,13 @@ def count_area(m: set) -> int:
     return total
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
     m = dig(data.splitlines())
     return reuse(m)
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     m = dig(data.splitlines(), new_way=True)
     return reuse(m)

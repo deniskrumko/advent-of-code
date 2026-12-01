@@ -23,7 +23,7 @@ def make_template() -> None:
     new_folder = f"{latest_year}/day_{str(new_day_number).zfill(2)}"
 
     shutil.copytree(TEMPLATE_DIR, PROJECT_DIR / new_folder)
-    print(f"Directory created: {new_folder}")  # noqa: T201
+    print(f"Directory created: {new_folder}")
 
     with open(MAKEFILE_PATH, "r") as f:
         data = f.readlines()

@@ -27,12 +27,13 @@ def parse_data(data: str, values_in_line: int = 2):
     return (make_gen(pos=pos) for pos in range(values_in_line))
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
-    return sum(abs(pair[0] - pair[1]) for pair in zip(*(sorted(lst) for lst in parse_data(data))))
+    left, right = parse_data(data)
+    return sum(abs(a - b) for a, b in zip(sorted(left), sorted(right), strict=True))
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
     list_a, list_b = parse_data(data)
     count_b = Counter(list_b)

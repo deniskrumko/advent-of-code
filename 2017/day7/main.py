@@ -86,6 +86,9 @@ def get_fat(nodes, root_key, should_weight=0):
         else:
             normal_weight = weight
 
+    if different_node_weight is None or normal_weight is None:
+        raise ValueError("Expected one unbalanced tower")
+
     overweight = different_node_weight - normal_weight
 
     should_weight = nodes[different_node].weight - overweight

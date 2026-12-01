@@ -7,7 +7,9 @@ INPUT_FILE = Path(__file__).parent / "input.txt"
 
 def parse_data(data: str):
     """Parse initial data."""
-    match = re.match(r"^Time:(?P<times>.+)\nDistance:(?P<distances>.+)$", data).groupdict()
+    match = re.match(r"^Time:(?P<times>.+)\nDistance:(?P<distances>.+)$", data)
+    if match is None:
+        raise ValueError("Expected race times and distances")
     return match["times"], match["distances"]
 
 
@@ -45,25 +47,25 @@ def count_winning_v2(t_allowed: int, d_record: int) -> int:
     return _floor(x2) - _ceil(x1) + 1
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1, original solution, slow)."""
     times, distances = map(lambda line: [int(v) for v in line.split()], parse_data(data))
     return math.prod(count_winning_v1(times[i], distances[i]) for i in range(len(times)))
 
 
-def function_1a(data: str) -> bool:
+def function_1a(data: str) -> int:
     """Get result for puzzle (part 1, updated solution, fast)."""
     times, distances = map(lambda line: [int(v) for v in line.split()], parse_data(data))
     return math.prod(count_winning_v2(times[i], distances[i]) for i in range(len(times)))
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2, original solution, slow)."""
     t_allowed, d_record = map(lambda line: int(line.replace(" ", "")), parse_data(data))
     return count_winning_v1(t_allowed, d_record)
 
 
-def function_2a(data: str) -> bool:
+def function_2a(data: str) -> int:
     """Get result for puzzle (part 2, updated solution, fast)."""
     t_allowed, d_record = map(lambda line: int(line.replace(" ", "")), parse_data(data))
     return count_winning_v2(t_allowed, d_record)

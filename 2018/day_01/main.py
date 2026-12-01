@@ -26,5 +26,5 @@ def function_2(data: str) -> int | None:
 
 if __name__ == "__main__":
     input_data = INPUT_FILE.read_text()
-    print(f"Your result (1): {function_1(input_data)}")  # noqa: T201
-    print(f"Your result (2): {function_2(input_data)}")  # noqa: T201
+    print(f"Your result (1): {function_1(input_data)}")
+    print(f"Your result (2): {function_2(input_data)}")

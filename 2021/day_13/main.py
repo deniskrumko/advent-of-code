@@ -1,4 +1,7 @@
-def make_fold(paper: list, instruction: str) -> dict:
+from collections.abc import Iterable
+
+
+def make_fold(paper: Iterable[tuple[int, int]], instruction: str) -> dict[tuple[int, int], str]:
     """Make single fold by instruction."""
     fold_direction, fold_coordinate = instruction.split()[2].split("=")
     fold_coordinate = int(fold_coordinate)
@@ -16,7 +19,7 @@ def make_fold(paper: list, instruction: str) -> dict:
     return new_paper
 
 
-def read_instructions(data: list) -> tuple:
+def read_instructions(data: list[str]) -> tuple[dict[tuple[int, int], str], list[str]]:
     """Parse instructions and build initial paper."""
     instuctions_index, paper = data.index(""), {}
     for dot in data[:instuctions_index]:

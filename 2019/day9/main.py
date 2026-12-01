@@ -37,13 +37,8 @@ class IntCodeComputer:
     optcodes = {
         1: operator.add,
         2: operator.mul,
-        3: "input",
-        4: "output",
-        5: True,  # jump-if-true
-        6: False,  # jump-if-false
         7: operator.lt,
         8: operator.eq,
-        9: "position",
     }
 
     def __init__(self, intcode: str, inputs: list, break_mode: bool = False):
@@ -61,7 +56,7 @@ class IntCodeComputer:
     def __repr__(self):
         return f"<IntCodeComputer: inputs={self.inputs} pos={self.pos}>"
 
-    def run(self) -> str:
+    def run(self) -> int | None:
         """Mighty intcode computer."""
         while True:
             cursor = self.intcode[self.pos].zfill(5)
@@ -70,12 +65,11 @@ class IntCodeComputer:
                 break
 
             self.modes, optcode = cursor[:3], int(cursor[3:5])
-            operation = self.optcodes.get(optcode)
 
             if optcode in (1, 2):  # Add/Multiply
                 a = self.get_parameter(shift=1)
                 b = self.get_parameter(shift=2)
-                self.write_value(shift=3, value=operation(a, b))
+                self.write_value(shift=3, value=self.optcodes[optcode](a, b))
                 self.pos += 4
             elif optcode == 3:  # Input
                 self.write_value(shift=1, value=self.inputs.pop())
@@ -89,14 +83,14 @@ class IntCodeComputer:
             elif optcode in (5, 6):  # Jump
                 a = self.get_parameter(shift=1)
                 b = self.get_parameter(shift=2)
-                if (a != 0) is operation:
+                if (a != 0) == (optcode == 5):
                     self.pos = b
                 else:
                     self.pos += 3
             elif optcode in (7, 8):  # Less or equal
                 a = self.get_parameter(shift=1)
                 b = self.get_parameter(shift=2)
-                self.write_value(shift=3, value=(1 if operation(a, b) else 0))
+                self.write_value(shift=3, value=int(self.optcodes[optcode](a, b)))
                 self.pos += 4
             elif optcode == 9:  # Change relative base
                 value = self.get_parameter(shift=1)
@@ -107,7 +101,7 @@ class IntCodeComputer:
 
         return self.printed_value
 
-    def get_parameter(self, shift: int):
+    def get_parameter(self, shift: int) -> int:
         """Get parameter value."""
         mode = self.modes[-shift]
         value = self.intcode[self.pos + shift]

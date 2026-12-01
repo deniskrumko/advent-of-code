@@ -17,7 +17,7 @@ tests:
 	@uv run --locked pytest $(CURRENT_DAY)
 
 # Make a commit with the current day and push to the main branch
-commit-and-push: check
+commit-and-push: check refresh-stars
 	@echo "--------------------------------"
 	@echo "👀  Modified files:"
 	@git status -s
@@ -59,6 +59,7 @@ check: fmt lint
 # make refresh-stars YEAR=2017  # One specific year
 refresh-stars:
 	@uv run --locked --env-file .env python advent_runner/refresh_stars.py "$(YEAR)"
+	@echo "✅  Updated stars in README.md"
 
 # Run all tests in parallel
 all-tests:

@@ -18,13 +18,16 @@ tests:
 
 # Make a commit with the current day and push to the main branch
 commit-and-push: check
+	@echo "--------------------------------"
 	@echo "👀  Modified files:"
 	@git status -s
 	@git add .
 	@git commit -m "$(CURRENT_DAY)"
-	@echo "✅  Created commit for $(CURRENT_DAY) and pushing to main branch"
-	@gitleaks git -v
-	@git push origin main
+	@echo "✅  Created commit $(CURRENT_DAY)"
+	@gitleaks git --no-banner --log-level error
+	@echo "✅  Checked for secrets"
+	@git push origin main -q
+	@echo "✅  Pushed to main branch"
 
 # ==================================================================
 

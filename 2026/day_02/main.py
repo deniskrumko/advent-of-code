@@ -14,15 +14,12 @@ def get_distance(src: str, dst: str) -> int:
 def rearrange(program: str) -> str:
     """Rearrange program by max weights."""
     weights = {w: get_distance(START, w) for w in WAYPOINTS}
-    return "".join(sorted(program, key=lambda x: weights[x], reverse=True))
+    return "".join(sorted(program, key=weights.__getitem__, reverse=True))
 
 
-def function_1(program: str, cur: str = START, total: int = 0) -> int:
+def function_1(program: str) -> int:
     """Get result for puzzle (part 1)."""
-    for p in program:
-        total += get_distance(cur, p)
-        cur = p
-    return total
+    return sum(map(get_distance, START + program, program, strict=False))
 
 
 def function_2(program: str) -> int:

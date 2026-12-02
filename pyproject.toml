@@ -72,7 +72,7 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "*/__init__.py" = ["F401"] # unused imports
-"tests/*" = ["ANN"] # types
+"test_*.py" = ["ANN"] # types
 # Older solutions and side quests predate mandatory annotations.
 "{2017,2018,2019,2020,2021,2022,2023,2024,advent_side_quests}/**/*.py" = ["ANN00", "ANN20"]
 

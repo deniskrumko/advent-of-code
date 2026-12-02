@@ -1,4 +1,4 @@
-CURRENT_DAY = 2026/day_01
+CURRENT_DAY = 2026/day_02
 
 YEAR ?= CURRENT
 
@@ -15,6 +15,10 @@ run:
 # Run tests for current day
 tests:
 	@uv run --locked pytest $(CURRENT_DAY)
+
+# Open web-site with advent of code
+open:
+	open https://adventofcode.com/
 
 # Make a commit with the current day and push to the main branch
 commit-and-push: check refresh-stars

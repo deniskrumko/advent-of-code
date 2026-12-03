@@ -1,95 +1,46 @@
-from dataclasses import dataclass
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).parent / "input.txt"
-TREE_MARK = "#"
 
 
-@dataclass
-class Point:
-    """Tree or distance between trees."""
-
-    x: int
-    y: int
-
-    def __hash__(self) -> int:
-        return hash((self.x, self.y))
-
-    def __sub__(self, other: Point) -> Point:
-        return Point(other.x - self.x, other.y - self.y)
-
-    @property
-    def is_positive(self) -> bool:
-        return self.x >= 0 and self.y >= 0
-
-
-class ForestMap:
-    """Map of the forest."""
-
-    def __init__(self, forest: str):
-        """Initialize class instance."""
-        self.forest: list[str] = forest.strip("\n").splitlines()
-        self.width = len(self.forest[0])
-        self.height = len(self.forest)
-        self.trees = {
-            Point(x, y)
-            for x in range(self.width)
-            for y in range(self.height)
-            if self.forest[y][x] == TREE_MARK
-        }
-
-    def contains(self, p: Point) -> bool:
-        """Check if the forest contains this tree."""
-        try:
-            return p.is_positive and self.forest[p.y][p.x] == TREE_MARK
-        except IndexError:
-            return False
-
-    def count_squares(self, with_rotation: bool = False) -> int:
-        """Count squares in the forest."""
-        total = 0
-        for tree in self.trees:
-            if tree.x == self.width:
+def count_squares(input: str, with_rotation: bool = False) -> int:
+    """Count squares in the forest."""
+    forest: list[list[int]] = [
+        [1 if x == "#" else 0 for x in line] for line in input.strip("\n").splitlines()
+    ]
+    total, w, h = 0, len(forest[0]), len(forest)
+    for y in range(h - 1):
+        for x in range(w - 1):
+            if not forest[y][x]:
                 continue
 
-            if tree.y == self.height:
-                continue
+            for _y in range(y, h if with_rotation else y + 1):
+                for _x in range(x + 1, w):
+                    if (x == _x and y == _y) or not forest[_y][_x]:
+                        continue
 
-            for other_tree in self.trees:
-                if tree == other_tree:
-                    continue
+                    dx, dy = _x - x, _y - y
+                    x3, y3 = _x - dy, _y + dx
+                    if not ((0 <= x3 < w) and (0 <= y3 < h) and forest[y3][x3]):
+                        continue
 
-                if other_tree.x <= tree.x:
-                    continue
+                    x4, y4 = x3 - dx, y3 - dy
+                    if not ((0 <= x4 < w) and (0 <= y4 < h) and forest[y4][x4]):
+                        continue
 
-                if not with_rotation and other_tree.y != tree.y:
-                    continue
+                    total += 1
 
-                dist = tree - other_tree
-                if dist.x < 0 or dist.y < 0:
-                    continue
-
-                tree_3 = Point(other_tree.x - dist.y, other_tree.y + dist.x)
-                if not self.contains(tree_3):
-                    continue
-
-                tree_4 = Point(tree_3.x - dist.x, tree_3.y - dist.y)
-                if not self.contains(tree_4):
-                    continue
-
-                total += 1
-
-        return total
+    return total
 
 
 def function_1(forest: str) -> int:
     """Get result for puzzle (part 1)."""
-    return ForestMap(forest).count_squares(with_rotation=False)
+    return count_squares(forest, with_rotation=False)
 
 
 def function_2(forest: str) -> int:
     """Get result for puzzle (part 2)."""
-    return ForestMap(forest).count_squares(with_rotation=True)
+    return count_squares(forest, with_rotation=True)
 
 
 if __name__ == "__main__":

@@ -1,58 +1,69 @@
 import pytest
 
-from .main import (
-    INPUT_FILE,
-    ForestMap,
-    function_1,
-    function_2,
-)
+from .main import INPUT_FILE, function_1, function_2
 
-single_square_maps = [
-    """
+PART_1_CASES = [
+    (
+        """
 #...#
 .....
 .....
 .....
 #...#
 """,
-    """
+        1,
+    ),
+    (
+        """
 .#..#
 .....
 .....
 .#..#
 .....
 """,
-    """
+        1,
+    ),
+    (
+        """
 .....
 .....
 .##..
 .##..
 .....
 """,
-    """
+        1,
+    ),
+    (
+        """
 #.###
 .##.#
 ##.##
 .#.#.
 .##.#
 """,
-]
-
-two_square_maps = [
-    """
+        1,
+    ),
+    (
+        """
 #..#
 .##.
 .##.
 #..#
 """,
-    """
+        2,
+    ),
+    (
+        """
 #...#
 .....
 ..#.#
 .....
 #.#.#
 """,
-    """
+        2,
+    ),
+    (
+        """
 #...#..
 .......
 ..#...#
@@ -61,38 +72,64 @@ two_square_maps = [
 .......
 ..#...#
 """,
-    """
+        2,
+    ),
+    (
+        """
 .##..
 .##.#
 .....
 #.##.
 ..##.
 """,
+        2,
+    ),
+    (
+        """
+#.#.#
+.....
+#.#.#
+.....
+#.#.#
+""",
+        5,
+    ),
+    ("#####\n" * 5, 30),
 ]
 
-single_rotated_square_maps = [
-    """
+PART_2_CASES = [
+    (
+        """
 #...#
 .....
 .....
 .....
 #...#
 """,
-    """
+        1,
+    ),
+    (
+        """
 .#...
 ....#
 .....
 #....
 ...#.
 """,
-    """
+        1,
+    ),
+    (
+        """
 ..#..
 .....
 #...#
 .....
 ..#..
 """,
-    """
+        1,
+    ),
+    (
+        """
 ....#..
 .......
 #......
@@ -101,10 +138,10 @@ single_rotated_square_maps = [
 .......
 ..#....
 """,
-]
-
-six_rotated_squared_maps = [
-    """
+        1,
+    ),
+    (
+        """
 #..#..#
 .......
 .......
@@ -113,7 +150,10 @@ six_rotated_squared_maps = [
 .......
 #..#..#
 """,
-    """
+        6,
+    ),
+    (
+        """
 ..#....
 ....#..
 .#....#
@@ -122,6 +162,19 @@ six_rotated_squared_maps = [
 ..#....
 ....#..
 """,
+        6,
+    ),
+    (
+        """
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+""",
+        5,
+    ),
+    ("#######\n" * 7, 196),
 ]
 
 
@@ -131,90 +184,18 @@ def file_input_data() -> str:
         return f.read()
 
 
-# TESTS
-
-# Part 1
-
-
-@pytest.mark.parametrize("forest", single_square_maps)
-def test_single_square_maps(forest) -> None:
-    assert function_1(forest) == 1
+@pytest.mark.parametrize(("forest", "expected"), PART_1_CASES)
+def test_function_1(forest: str, expected: int) -> None:
+    assert function_1(forest) == expected
 
 
-@pytest.mark.parametrize("forest", two_square_maps)
-def test_two_square_maps(forest) -> None:
-    assert function_1(forest) == 2
-
-
-def test_fize_square_maps() -> None:
-    forest = """
-#.#.#
-.....
-#.#.#
-.....
-#.#.#
-"""
-    assert function_1(forest) == 5
-
-
-def test_thirty_square_maps() -> None:
-    forest = """
-#####
-#####
-#####
-#####
-#####
-"""
-    assert function_1(forest) == 30
+@pytest.mark.parametrize(("forest", "expected"), PART_2_CASES)
+def test_function_2(forest: str, expected: int) -> None:
+    assert function_2(forest) == expected
 
 
 def test_function_1_from_file(file_input_data: str) -> None:
     assert function_1(file_input_data) == 368
-
-
-# Part 2
-
-
-@pytest.mark.parametrize("forest", single_rotated_square_maps)
-def test_single_rotated_square_maps(forest) -> None:
-    f = ForestMap(forest)
-    rotated_count = f.count_rotated_squares()
-    assert rotated_count == 1, f"Must contain 1 but contains {rotated_count}\n" + "\n".join(
-        f.forest_lines
-    )
-
-
-@pytest.mark.parametrize("forest", six_rotated_squared_maps)
-def test_six_rotated_squared_maps(forest) -> None:
-    f = ForestMap(forest)
-    rotated_count = f.count_rotated_squares()
-    assert rotated_count == 6, f"Must contain 6 but contains {rotated_count}\n" + "\n".join(
-        f.forest_lines
-    )
-
-
-def test_five_rotated_squared() -> None:
-    forest = """
-#.###
-.##.#
-##.##
-.#.#.
-.##.#
-"""
-    assert function_2(forest) == 5
-
-
-def test_many_rotated_squared() -> None:
-    forest = """
-#######
-#######
-#######
-#######
-#######
-#######
-#######
-"""
-    assert function_2(forest) == 196
 
 
 def test_function_2_from_file(file_input_data: str) -> None:

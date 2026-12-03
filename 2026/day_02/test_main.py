@@ -54,6 +54,5 @@ def test_function_2(program, expected, distance) -> None:
     assert function_2(program) == distance
 
 
-@pytest.mark.skip("Not ready")
 def test_function_2_from_file(file_input_data: str) -> None:
     assert function_2(file_input_data)

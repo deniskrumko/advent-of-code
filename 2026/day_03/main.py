@@ -13,6 +13,9 @@ class Tree:
     def __hash__(self) -> int:
         return hash((self.x, self.y))
 
+    def __sub__(self, other: Tree) -> tuple[int, int]:
+        return (other.x - self.x, other.y - self.y)
+
 
 class ForestMap:
     def __init__(self, forest: str):
@@ -64,14 +67,26 @@ class ForestMap:
             if tree.y == self.height:
                 continue
 
-            for distance in range(1, self.width - tree.x):
-                corners = (
-                    Tree(tree.x, tree.y + distance),
-                    Tree(tree.x + distance, tree.y),
-                    Tree(tree.x + distance, tree.y + distance),
-                )
-                if all(self.tree_exists(corner) for corner in corners):
-                    total += 1
+            for other_tree in self.trees:
+                if tree == other_tree:
+                    continue
+
+                if other_tree.x <= tree.x:
+                    continue
+
+                dist = tree - other_tree
+                if dist[0] < 0 or dist[1] < 0:
+                    continue
+
+                tree_3 = Tree(other_tree.x - dist[1], other_tree.y + dist[0])
+                if not self.tree_exists(tree_3):
+                    continue
+
+                tree_4 = Tree(tree_3.x - dist[0], tree_3.y - dist[1])
+                if not self.tree_exists(tree_4):
+                    continue
+
+                total += 1
 
         return total
 

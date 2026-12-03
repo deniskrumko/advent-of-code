@@ -103,6 +103,27 @@ single_rotated_square_maps = [
 """,
 ]
 
+six_rotated_squared_maps = [
+    """
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+""",
+    """
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+""",
+]
+
 
 @pytest.fixture
 def file_input_data() -> str:
@@ -163,11 +184,38 @@ def test_single_rotated_square_maps(forest) -> None:
     )
 
 
-@pytest.mark.skip("Not ready")
-def test_function_2() -> None:
-    assert function_2(input_data)
+@pytest.mark.parametrize("forest", six_rotated_squared_maps)
+def test_six_rotated_squared_maps(forest) -> None:
+    f = ForestMap(forest)
+    rotated_count = f.count_rotated_squares()
+    assert rotated_count == 6, f"Must contain 6 but contains {rotated_count}\n" + "\n".join(
+        f.forest_lines
+    )
 
 
-@pytest.mark.skip("Not ready")
+def test_five_rotated_squared() -> None:
+    forest = """
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+"""
+    assert function_2(forest) == 5
+
+
+def test_many_rotated_squared() -> None:
+    forest = """
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+"""
+    assert function_2(forest) == 196
+
+
 def test_function_2_from_file(file_input_data: str) -> None:
-    assert function_2(file_input_data)
+    assert function_2(file_input_data) == 2072

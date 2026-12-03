@@ -101,3 +101,6 @@ venv.bak/
 
 # Ruff
 .ruff_cache/
+
+# Downloaded Advent of Code puzzle descriptions
+task.md

@@ -45,20 +45,17 @@ make deps
 
 # Create a directory for the next puzzle 📂
 
-Run following command to create a directory for the next day in the latest year using the [day template](advent_runner/template_task):
+Run the following command to create a directory for the next day in the latest year using the [day template](advent_runner/template_task) and download your puzzle input:
 
 ```bash
 make new
 ```
 
-The output looks like this:
-
-```text
-Directory created: 2022/day_08
-```
+`make new` runs `make get_input` after creating the directory. You can also run `make get_input` on its own for the day selected in the Makefile. It uses `AOC_SESSION` from `.env` and skips the download if `input.txt` already exists.
 
 # Run solutions and tests 🏃‍♀️
 
+- `make download` uses `AOC_SESSION` from `.env` to save the selected day's puzzle as `task.md` in its directory.
 - `make run` runs the solution for the day selected in the Makefile.
 - `make tests` runs the tests for the selected day.
 - `make all-tests` runs the Advent of Code and side quest tests in parallel and reports why any tests were skipped.

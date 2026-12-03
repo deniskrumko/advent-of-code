@@ -1,12 +1,21 @@
-CURRENT_DAY = 2026/day_02
+CURRENT_DAY = 2026/day_03
 
 YEAR ?= CURRENT
 
-.PHONY: deps fmt lint check new run tests all-tests refresh-stars commit-and-push
+.PHONY: deps fmt lint check new download get_input run tests all-tests refresh-stars commit-and-push
 
 # Create directory for new day solution
 new:
 	@uv run --locked python advent_runner/main.py
+	@$(MAKE) get_input
+
+# Download the puzzle description for the current day
+download:
+	@uv run --locked --env-file .env python advent_runner/download_task.py "$(CURRENT_DAY)"
+
+# Download the personal puzzle input for the current day
+get_input:
+	@uv run --locked --env-file .env python advent_runner/download_task.py --input "$(CURRENT_DAY)"
 
 # Run solution for current day
 run:
@@ -14,7 +23,7 @@ run:
 
 # Run tests for current day
 tests:
-	@uv run --locked pytest $(CURRENT_DAY)
+	@uv run --locked pytest $(CURRENT_DAY) -x
 
 # Open web-site with advent of code
 open:

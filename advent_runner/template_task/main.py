@@ -3,14 +3,14 @@ from pathlib import Path
 INPUT_FILE = Path(__file__).parent / "input.txt"
 
 
-def function_1(data: str) -> bool:
+def function_1(data: str) -> int:
     """Get result for puzzle (part 1)."""
-    return True
+    return 0
 
 
-def function_2(data: str) -> bool:
+def function_2(data: str) -> int:
     """Get result for puzzle (part 2)."""
-    return True
+    return 0
 
 
 if __name__ == "__main__":

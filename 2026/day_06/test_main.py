@@ -69,18 +69,16 @@ def test_function_1_from_file(file_input_data: str) -> None:
     assert function_1(file_input_data) == 1492
 
 
-@pytest.mark.skip("Not ready")
 @pytest.mark.parametrize(
     "value, coordinates, point, expected",
     (
         (input_data, {1: (11, 20), 2: (10, 22), 3: (12, 20)}, 7, (12, 22)),
-        (input_data_2, {13: (2, 0), 22: (3, -2), 10: (0, 1)}, 1, (4, 22)),
+        (input_data_2, {13: (2, 0), 22: (3, -2), 10: (0, 1)}, 1, (4, 2)),
     ),
 )
 def test_function_2(value, coordinates, point, expected) -> None:
     assert function_2(value, coordinates, point) == expected
 
 
-@pytest.mark.skip("Not ready")
 def test_function_2_from_file(file_input_data: str) -> None:
-    assert function_2(file_input_data)
+    assert function_2(file_input_data) == (46, 48)

@@ -15,7 +15,7 @@ Still humiliating this dog every year → https://github.com/tatinacher/advent-o
 
 # Year-by-year progress 📈
 
-- [2026](https://github.com/deniskrumko/advent-of-code/tree/main/2026) ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
+- [2026](https://github.com/deniskrumko/advent-of-code/tree/main/2026) ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
 - [2024](https://github.com/deniskrumko/advent-of-code/tree/main/2024) ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
 - [2023](https://github.com/deniskrumko/advent-of-code/tree/main/2023) ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
 - [2022](https://github.com/deniskrumko/advent-of-code/tree/main/2022) ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐

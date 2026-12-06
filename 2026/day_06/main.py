@@ -124,13 +124,36 @@ class LightsMap:
         ref_points: dict[int, tuple[int, int]],
         point_to_find: int,
     ) -> tuple[int, int]:
-        # matrix = self.build_matrix()
+        matrix = self.build_matrix()
+        operations_with_matrix = [None, "rot", "rot", "rot", "T", "rot", "rot", "rot", "finish"]
 
-        # actual_points = {point: np.argwhere(matrix == point)[0] for point in ref_points}
+        for operation in operations_with_matrix:
+            if operation == "rot":
+                matrix = np.rot90(matrix)
+            elif operation == "T":
+                matrix = matrix.T
+            elif operation == "finish":
+                raise ValueError("Failed")
 
-        # diff = np.array([ref_points[1][1], ref_points[1][0]]) - actual_points[1]
-        # # breakpoint()  # FIXME: Breakpoint
-        return (0, 0)
+            is_correct = True
+            actual_points = {point: np.argwhere(matrix == point)[0] for point in ref_points}
+            diff = None
+
+            for ref_point, ref_coords in ref_points.items():
+                ref_correct_coords = np.array([ref_coords[1], ref_coords[0]])
+                if diff is None:
+                    diff = ref_correct_coords - actual_points[ref_point]
+
+                new_point = actual_points[ref_point] + diff
+                if not (ref_correct_coords == new_point).all():
+                    is_correct = False
+                    break
+
+            if is_correct:
+                res = np.argwhere(matrix == point_to_find)[0] + diff
+                return (int(res[1]), int(res[0]))
+
+        raise ValueError("Failed")
 
 
 def function_1(data: str) -> int:

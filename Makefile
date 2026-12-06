@@ -1,4 +1,4 @@
-CURRENT_DAY = 2026/day_05
+CURRENT_DAY = 2026/day_06
 
 YEAR ?= CURRENT
 
@@ -59,7 +59,7 @@ fmt:
 lint:
 	@uv run --locked ruff format -q --check . || (echo "🔥  Код неотформатирован: make fmt" && exit 1)
 	@uv run --locked ruff check -q .
-	@uv run --locked ty check -q .
+	@uv run --locked ty check .
 	@echo "✅  Linting complete"
 
 # Run all checks

@@ -26,6 +26,14 @@ def function_1(data: str, to_find: str = "SHOVEL") -> tuple[int, int]:
                     coords[a] = (coords[b] + coords[c]) // 2
                     lines.remove(line)
                     changed = True
+                elif a in coords and b in coords:
+                    coords[c] = 2 * coords[a] - coords[b]
+                    lines.remove(line)
+                    changed = True
+                elif a in coords and c in coords:
+                    coords[b] = 2 * coords[a] - coords[c]
+                    lines.remove(line)
+                    changed = True
             else:
                 parts = line.split()
                 a, distance_str, b = parts[0], parts[2], parts[4]
@@ -50,9 +58,9 @@ def function_1(data: str, to_find: str = "SHOVEL") -> tuple[int, int]:
     return (int(x), int(y))
 
 
-def function_2(data: str) -> int:
+def function_2(data: str) -> tuple[int, int]:
     """Get result for puzzle (part 2)."""
-    return 0
+    return function_1(data, to_find="X")
 
 
 if __name__ == "__main__":
@@ -60,4 +68,6 @@ if __name__ == "__main__":
         input_data = f.read()
         a, b = function_1(input_data)
         print(f"Your result (1): {a},{b}")
-        print(f"Your result (2): {function_2(input_data)}")
+
+        a, b = function_2(input_data)
+        print(f"Your result (2): {a},{b}")
